@@ -3,8 +3,8 @@
 #
 # Content-Security-Policy: the browser only uses files from this site and Cloudflare's visitor
 # counter (Web Analytics, no cookies), sends no form anywhere, and refuses to show the page
-# inside another site. The page itself may only contact that counter (connect-src), so a bug here
-# couldn't reach the other projects on brunostuger.com.
+# inside another site. The page's code may only talk to that counter (connect-src), so a bug here
+# couldn't read from or post to the other projects on brunostuger.com.
 # X-Robots-Tag: keep the made-up company out of search results.
 /board/*
   Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://brunostuger.com/cdn-cgi/rum https://cloudflareinsights.com; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

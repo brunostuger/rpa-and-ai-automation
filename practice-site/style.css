@@ -192,5 +192,12 @@ dialog::backdrop { background: rgb(22 32 41 / .6); }
 }
 @media (max-width: 27rem) {
   .col-number { display: none; }
+  th, td { padding-inline: .25rem; }
+  td.col-phone { white-space: normal; }
+}
+/* High contrast mode hides our drawing of a switch, so show the browser's own checkbox there */
+@media (forced-colors: active) {
+  .switches input { appearance: auto; }
+  .switches input::after { content: none; }
 }
 @media (prefers-reduced-motion: reduce) { .switches input::after { transition: none; } }

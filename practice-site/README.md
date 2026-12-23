@@ -19,7 +19,7 @@ The practice dispatch app at [brunostuger.com/board](https://brunostuger.com/boa
 
 ## What "Slow page" changes
 
-The sign-in, the list, the search, the job and the payment each take 2 to 6 seconds, and the page says "Loading..." or "Searching..." until then. The wait comes from the phone or job number, so it's the same on every run.
+The sign-in, the list, the search, the job and the payment each take 2 to 6 seconds. Until then the page says "Loading..." or "Searching...", and the sign-in button turns gray. The sign-in and the full list always take 3 seconds. The other waits come from the phone or job number, so they're the same on every run.
 
 ## What "New look" changes
 
@@ -33,4 +33,8 @@ The jobs, amounts and statuses don't change, so the right answers are the same.
 
 ## What the browser remembers
 
-The two switches (until you flip them back) and that you signed in (until you close the tab). What you type is never saved or sent.
+The two switches (until you flip them back) and that you signed in (until you close the tab). A job opened in a new tab asks for the sign-in again and then shows the list. What you type is never saved or sent.
+
+## On small screens
+
+The list shows fewer columns in a narrow window: under 960 pixels the vehicle goes, under 704 the time and the customer, and under 432 the job number. A robot should use a window of at least 960 pixels to see them all.

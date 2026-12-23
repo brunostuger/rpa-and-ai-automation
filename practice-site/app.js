@@ -58,6 +58,7 @@ function startSignIn() {
       button.disabled = false;
       if (!rightPassword(name.value, password.value)) {
         message.textContent = "That's not the practice name and password. Copy them from this page.";
+        password.focus();
       } else if (!remember("sessionStorage", SIGNED_IN, "yes")) {
         message.textContent = "Your browser doesn't let this site remember that you signed in. Allow site data for it and try again.";
       } else {
@@ -219,8 +220,10 @@ if (page === "sign-in" && signedIn) location.replace("jobs");
 else if (page !== "sign-in" && !signedIn) location.replace("./");
 else openPage(page);
 
-// The Back button can bring back a page exactly as it was left, with the switches in their old
-// position or after signing out. Load it again.
+// The Back button can bring back a page exactly as it was left, with old answers and with the
+// switches in their old position. So every page is emptied when someone leaves it, and loaded
+// again when they come back. Without the first part, the old buttons show up for a moment.
+window.addEventListener("pagehide", () => document.body.replaceChildren());
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) location.reload();
 });
