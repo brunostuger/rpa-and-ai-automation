@@ -39,7 +39,7 @@ You need UiPath Studio with a free Community account, and Chrome with UiPath's e
 2. Click the run button and leave the mouse and keyboard alone until it's done.
 3. Read the answer in the Output panel.
 
-Leave the "New look" switch on the practice site off. It renames the buttons, and this version only knows their normal names.
+Leave both switches at the top of the practice site off. "New look" renames the buttons, and this version only knows their normal names. I haven't tried it with "Slow page" yet.
 
 Two things that stopped me on the Mac:
 

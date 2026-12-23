@@ -57,7 +57,7 @@ How it works and how I measured it: [`puppeteer/`](puppeteer).
 | [`tests/`](tests) | Tests for the site and the checker |
 | [`.github/workflows/`](.github/workflows) | Runs the tests on GitHub every time the code changes |
 | `wrangler.jsonc` | Settings for Cloudflare, which hosts the practice site |
-| `package.json` | Tells Node.js how to read the code and how to run the tests of the site and the checker. They need no packages; the robot has its own list in `puppeteer/` |
+| `package.json` | Tells Node.js how to read the code and how to run the tests of the site and the checker. They need no packages; the Puppeteer robot has its own list in `puppeteer/` |
 | `.gitattributes` | Keeps the files the same on Windows, Mac and Linux |
 | `.gitignore` | Files git never saves, like secret files, Mac folder settings and the pictures UiPath takes of the screen |
 
@@ -69,7 +69,7 @@ You need [Node.js](https://nodejs.org) (I use version 26).
 npm test
 ```
 
-That tests the site and the checker. The robot has its own commands, in [`puppeteer/README.md`](puppeteer/README.md).
+That tests the site and the checker. The Puppeteer robot has its own commands, in [`puppeteer/README.md`](puppeteer/README.md). How to run the UiPath one is in [`uipath/README.md`](uipath/README.md).
 
 To open the practice site from your own computer, start a small web server. The first time, npx asks to download it:
 
