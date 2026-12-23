@@ -160,6 +160,15 @@ test("the new look renames parts that exist, and never reuses a name", () => {
   assert.deepEqual(NEW_COLUMNS.map(([, fact]) => fact).sort(), COLUMNS.map(([, fact]) => fact).sort());
 });
 
+test("the security rules only let the pages contact the visitor counter", () => {
+  const rules = read("practice-site/_headers").match(/^ {2}Content-Security-Policy: (.+)$/m)[1].split("; ");
+  assert.ok(rules.includes("default-src 'none'"));
+  assert.ok(rules.includes("connect-src https://brunostuger.com/cdn-cgi/rum https://cloudflareinsights.com"));
+  assert.ok(rules.includes("form-action 'none'"));
+  assert.ok(rules.includes("frame-ancestors 'none'"));
+  assert.doesNotMatch(rules.join(), /unsafe/);
+});
+
 // If an old button were on the page before app.js runs, a fast robot could click it, and the
 // "New look" test would pass on one run and fail on the next.
 test("nothing the new look renames is on the page before the script runs", () => {
