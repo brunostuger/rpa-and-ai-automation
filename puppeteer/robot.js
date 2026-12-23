@@ -1,7 +1,7 @@
 // The robot's command: reads the day's calls, looks each caller up on the practice dispatch site
 // and saves the answers. How to run it: node robot.js   (add --show to watch it work)
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { lookUpCalls } from "./look-up.js";
@@ -26,7 +26,7 @@ async function run() {
   const { values: options } = parseArgs({ options: OPTIONS });
 
   // Yesterday's answers go away first. If this run fails, nobody can mistake them for today's.
-  const picture = join(dirname(options.out), "failure.png");
+  const picture = options.out.replace(/(\.csv)?$/, "-failure.png");
   mkdirSync(dirname(options.out), { recursive: true });
   rmSync(options.out, { force: true });
   rmSync(picture, { force: true });

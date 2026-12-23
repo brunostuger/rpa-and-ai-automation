@@ -48,7 +48,7 @@ It stops, says what it was waiting for, takes a picture of the page and saves no
 ```text
 Stopped, and saved no results. Waited 15 seconds for the name box (#name-box) on
 https://brunostuger.com/board/. Is the page down, very slow, or did it change?
-There's a picture of the page in results/failure.png
+There's a picture of the page in results/results-failure.png
 ```
 
 Two choices behind that:

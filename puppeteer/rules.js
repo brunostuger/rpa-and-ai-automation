@@ -4,6 +4,11 @@
 // One line of the calls file, like: (213) 555-0112,12/15/2026,7:31 AM
 const CALL = /^(\(\d{3}\) \d{3}-\d{4}),(\d\d\/\d\d\/\d{4}),(\d{1,2}:\d\d [AP]M)$/;
 
+// A date the way the calls file and the dispatch app write it, like 12/15/2026.
+export function isDate(text) {
+  return /^\d\d\/\d\d\/\d{4}$/.test(text);
+}
+
 // Reads the calls file. A line the robot can't read stops it, so no call is ever skipped quietly.
 export function readCalls(text) {
   const [heading, ...lines] = text.trim().split(/\r?\n/);

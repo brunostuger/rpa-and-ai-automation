@@ -2,12 +2,12 @@
 // How to run it: node measure.js   (about 5 minutes)
 // Every run is one line in measured-runs.csv. The table in README.md comes from there.
 import { execFile } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { grade, readCsv } from "../checks/grade.js";
-import { newProfile } from "./bad-day.js";
+import { deleteFolder, newProfile } from "./bad-day.js";
 
 const SITE = "https://brunostuger.com/board/";
 const RUNS = 5;
@@ -26,7 +26,8 @@ async function measure(day, switches, names = "today") {
   });
   const seconds = (performance.now() - start) / 1000;
   const right = stopped ? 0 : grade(answers, readCsv(readFileSync(out, "utf8"))).right;
-  for (const made of [profile, folder]) rmSync(made, { recursive: true, force: true });
+  deleteFolder(profile);
+  deleteFolder(folder);
   if (stopped) console.log(`${day}: ${stopped}`);
   return { day, names, seconds, right, ended: stopped ? "stopped, saved nothing" : "finished" };
 }

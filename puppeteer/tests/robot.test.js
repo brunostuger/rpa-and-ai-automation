@@ -1,14 +1,14 @@
 // Runs the robot in a real Chrome, without a window, against a local copy of the practice site.
-// Most of the time goes to waiting, so the tests run a few at a time.
+// Most of the time goes to waiting, so several tests run at once: more on a computer with more cores.
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { grade, readCsv, report } from "../../checks/grade.js";
-import { newProfile } from "../bad-day.js";
+import { deleteFolder, newProfile } from "../bad-day.js";
 import { lookUpCalls } from "../look-up.js";
 import { NAMES } from "../names.js";
 import { readCalls } from "../rules.js";
@@ -24,7 +24,7 @@ const folders = []; // everything the tests make, deleted at the end
 before(async () => { site = await startPracticeSite(); });
 after(() => {
   site.stop();
-  for (const folder of folders) rmSync(folder, { recursive: true, force: true });
+  folders.forEach(deleteFolder);
 });
 
 async function badDay(...switches) {
@@ -45,11 +45,11 @@ async function runRobot(...options) {
       (error, stdout, stderr) => done({ code: error?.code ?? 0, log: stdout, problem: stderr }));
   });
   const results = existsSync(out) ? readFileSync(out, "utf8") : null;
-  return { code, log, problem, results, picture: existsSync(join(folder, "failure.png")) };
+  return { code, log, problem, results, picture: existsSync(join(folder, "results-failure.png")) };
 }
 
 // Runs only the part that looks callers up, with other names or another copy of the site.
-function lookUp(lastDigits, { address = site.address, names = NAMES.today, seconds = 3, profile } = {}) {
+function lookUp(lastDigits, { address = site.address, names = NAMES.today, seconds = 5, profile } = {}) {
   const folder = mkdtempSync(join(tmpdir(), "robot-test-"));
   folders.push(folder);
   return lookUpCalls({
@@ -64,7 +64,7 @@ function assertPerfect(run) {
   assert.equal(report(grade(answers, readCsv(run.results))), "18 of 18 right.");
 }
 
-describe("the robot", { concurrency: 6 }, () => {
+describe("the robot", { concurrency: true }, () => {
   test("gets all 18 right on a normal day", async () => {
     const run = await runRobot();
     assertPerfect(run);
@@ -77,7 +77,7 @@ describe("the robot", { concurrency: 6 }, () => {
   test("stops after a software update, says what's missing and saves no results", async () => {
     const run = await runRobot("--wait", "3", "--profile", await badDay("look-switch"));
     assert.equal(run.code, 1);
-    assert.match(run.problem, /^Stopped, and saved no results\. Waited 3 seconds for the name box \(#name-box\).+picture of the page in .+failure\.png/);
+    assert.match(run.problem, /^Stopped, and saved no results\. Waited 3 seconds for the name box \(#name-box\).+picture of the page in .+results-failure\.png/);
     assert.equal(run.results, null, "yesterday's results are gone");
     assert.equal(run.picture, true);
   });
@@ -115,16 +115,25 @@ describe("the robot", { concurrency: 6 }, () => {
 
   // The dangerous mistake is a wrong answer that looks right. For example: if the list has a new
   // name, "I can't see the list" must never turn into "no job found".
-  for (const part of Object.keys(NAMES.today)) {
+  for (const part of Object.keys(NAMES.today).filter((name) => name !== "date column")) {
     test(`stops when it can't find the ${part}`, async () => {
       const names = { ...NAMES.today, [part]: "#renamed" };
       // 0177 has no job, so it ends at the list. 0112 goes through every other part.
-      const run = lookUp(["0177", "0112", "0147"], { names, seconds: 2 });
+      const run = lookUp(["0177", "0112", "0147"], { names });
       await assert.rejects(run, (error) => error.message.includes(`for the ${part} (#renamed)`));
     });
   }
 
+  test("stops when it can't find the date column", async () => {
+    const names = { ...NAMES.today, "date column": ".renamed" };
+    await assert.rejects(lookUp(["0112"], { names }), /Couldn't read the date "" on the list/);
+  });
+
   const surprises = [
+    ["the sign-in is refused", "logic.js",
+      (code) => code.replace('=== "yellow-truck"', '=== "new password"'), "0112", /^Error: The sign-in didn't open the jobs page/],
+    ["the dates are written another way", "jobs-data.js",
+      (code) => code.replaceAll('/2026"', '/26"'), "0112", /Couldn't read the date "12\/15\/26" on the list/],
     ["the list shows fewer jobs than the page says", "app.js",
       (code) => code.replace("replaceChildren(...jobs.map(", "replaceChildren(...jobs.slice(1).map("), "0112", /says 1 jobs, but the list has 0/],
     ["another job opens", "app.js",

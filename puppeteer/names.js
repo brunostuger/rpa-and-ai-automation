@@ -1,6 +1,7 @@
 // Where to find each part of the dispatch app: our plain name for it on the left, the name the
-// page's code gives it on the right ("#" means id). A software update usually changes these, so
-// they're all in this one file. (The words the robot reads, like "Completed", are in its rules.)
+// page's code gives it on the right ("#" means id, "." means class). A software update usually
+// changes these, so they're all in this one file. The words the robot reads, like "Completed",
+// are in look-up.js and rules.js.
 //
 // today works on the practice site as it is. after-update is the repair for its "New look" switch.
 export const NAMES = {
@@ -14,6 +15,7 @@ export const NAMES = {
     "search button": "#search-button",
     "line above the list": "#count-line",
     "list of jobs": "#jobs-table",
+    "date column": ".col-date",
     // Job page
     "job status": "#job-status",
     "job phone": "#job-phone",
@@ -35,6 +37,7 @@ export const NAMES = {
     "search button": "#find-button",
     "line above the list": "#list-summary",
     "list of jobs": "#job-list",
+    "date column": ".col-date",
     // Job page
     "job status": "#job-state",
     "job phone": "#job-phone",

@@ -2,7 +2,7 @@
 // another. It only reads. It never changes anything in the dispatch app.
 import { TimeoutError } from "puppeteer";
 import { openChrome } from "./chrome.js";
-import { CANCELED, completed, leaveToPerson, shortPhone } from "./rules.js";
+import { CANCELED, completed, isDate, leaveToPerson, shortPhone } from "./rules.js";
 
 // The practice sign-in, which the site shows to everyone. A real robot's password goes in a
 // password vault, never in the code.
@@ -42,6 +42,9 @@ async function signIn(page, screen, site) {
   await screen.fill("name box", SIGN_IN.name);
   await screen.fill("password box", SIGN_IN.password);
   await screen.click("sign-in button");
+  await screen.find("search box").catch((error) => {
+    throw new Error(`The sign-in didn't open the jobs page. ${error.message}`, { cause: error });
+  });
 }
 
 // One caller, step by step like a person, with the rules from checks/README.md.
@@ -50,15 +53,19 @@ async function lookUp(screen, call) {
   await screen.click("search button");
   // The line has to name this caller, so an old answer never counts as the new one.
   const line = await screen.read("line above the list", ` for ${call.phone}`);
-  const jobs = await screen.readList("list of jobs");
+  const jobs = await screen.readList();
   const count = line.startsWith("No jobs") ? 0 : parseInt(line);
   if (jobs.length !== count) throw new Error(`The page says ${count} jobs, but the list has ${jobs.length}.`);
+  // Without this, a new way of writing dates would look like "no job that day" for everybody.
+  if (!jobs.every((job) => isDate(job.date))) {
+    throw new Error(`Couldn't read the date "${jobs.find((job) => !isDate(job.date)).date}" on the list. Did the page change?`);
+  }
 
   const thatDay = jobs.filter((job) => job.date === call.date);
   if (thatDay.length === 0) return leaveToPerson("no job found");
   if (thatDay.length > 1) return leaveToPerson("two jobs that day");
 
-  await screen.openFromList("list of jobs", thatDay[0].row);
+  await screen.openFromList(thatDay[0].row);
   const status = await screen.read("job status");
   const phone = await screen.read("job phone");
   const date = await screen.read("job date");
@@ -101,6 +108,10 @@ class Screen {
     }
   }
 
+  find(part) {
+    return this.use(part, (found) => found.waitHandle());
+  }
+
   fill(part, words) {
     return this.use(part, (found) => found.fill(words));
   }
@@ -119,17 +130,17 @@ class Screen {
 
   // Reads the date of each job on the list, and remembers which row it's in. An empty list is
   // hidden on this page, so this is the one part that doesn't have to be visible.
-  readList(part) {
-    return this.use(part, (found) => found
+  readList() {
+    return this.use("list of jobs", (found) => found
       .setVisibility(null)
-      .map((table) => [...table.tBodies[0].rows].map((row, place) => ({
+      .map((table, dateColumn) => [...table.tBodies[0].rows].map((row, place) => ({
         row: place + 1,
-        date: row.querySelector(".col-date").textContent,
-      })))
+        date: row.querySelector(dateColumn)?.textContent ?? "",
+      })), this.names["date column"])
       .wait());
   }
 
-  openFromList(part, row) {
-    return this.use(part, (link) => link.click(), ` tbody tr:nth-child(${row}) a`);
+  openFromList(row) {
+    return this.use("list of jobs", (link) => link.click(), ` tbody tr:nth-child(${row}) a`);
   }
 }
