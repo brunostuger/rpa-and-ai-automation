@@ -37,10 +37,10 @@ It signs in, searches each caller, opens the job from that day, reads the status
 
 | Kind of day | Right answers | Time |
 | --- | --- | --- |
-| Normal | 18 of 18 | 10.3 seconds |
+| Normal | 18 of 18 | 10.2 seconds |
 | Slow page | 18 of 18 | 3 minutes 22 seconds |
 | New look, the morning after a software update | It stopped and saved nothing | 17 seconds until it stopped |
-| New look, after a 54-second repair by Claude Code | 18 of 18 | 10.5 seconds |
+| New look, after a 54-second repair by Claude Code | 18 of 18 | 10.4 seconds |
 
 Each time is the middle one of 5 runs.
 

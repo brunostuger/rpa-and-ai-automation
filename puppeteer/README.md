@@ -64,14 +64,14 @@ On 2026-12-23, on my Mac with home internet, against the live practice site. Fiv
 
 | Kind of day | Right answers | Time (middle of 5) |
 | --- | --- | --- |
-| Normal | 18 of 18, all 5 runs | 10.3 seconds |
+| Normal | 18 of 18, all 5 runs | 10.2 seconds |
 | Slow page: every answer takes 2 to 6 seconds | 18 of 18, all 5 runs | 202 seconds (3 minutes 22) |
 | New look: a software update renamed the buttons | None. It stopped and saved nothing, all 5 runs | 17 seconds until it stopped |
-| New look, after the repair | 18 of 18, all 5 runs | 10.5 seconds |
+| New look, after the repair | 18 of 18, all 5 runs | 10.4 seconds |
 
 **The repair took 54 seconds.** I gave a fresh Claude Code helper the broken robot, its error message and the updated page. It knew that `names.js` was the place to look, and it wasn't allowed to open the practice site's code. It changed 13 names in `names.js`, and the next run got all 18 right. Those names are the `after-update` list, and `node robot.js --names after-update` uses them. That's an AI's time. I haven't timed a person.
 
-**Building it:** Claude Code wrote the first version in about 2 minutes, and it got 18 of 18 on its first run. The practice site, the rules and the checker were already there. Tests, measurements and three rounds of review came on top.
+**Building it:** Claude Code wrote the first version in about 2 minutes, and it got 18 of 18 on its first run. The practice site, the rules and the checker were already there. With the tests, the measurements and three rounds of review it took about an hour.
 
 ## What's in this folder
 
