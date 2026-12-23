@@ -39,23 +39,15 @@ You need UiPath Studio with a free Community account, and Chrome with UiPath's e
 2. Click the run button and leave the mouse and keyboard alone until it's done.
 3. Read the answer in the Output panel.
 
+Leave the "New look" switch on the practice site off. It renames the buttons, and this version only knows their normal names.
+
 Two things that stopped me on the Mac:
 
-- **The Chrome extension didn't install from UiPath Assistant** ("An unknown error occurred"). The Mac doesn't let other apps write in Chrome's folder. What worked: add the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/uipath-studio-web-automat/conkfbpnllelocpogdmbilgmnkabjfmf), then in Assistant choose "Current User (Native Messaging Host only)" and install that part.
+- **The Chrome extension didn't install from UiPath Assistant** ("An unknown error occurred"). The Mac blocked it from a part of Chrome's folder. What worked: add the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/uipath-studio-web-automat/conkfbpnllelocpogdmbilgmnkabjfmf), then in Assistant choose "Current User (Native Messaging Host only)" and install that part.
 - **Studio couldn't point at a full-screen Chrome window.** Take Chrome out of full screen first.
 
 ## What's in this folder
 
-Everything is in `LookUpCallers/`, the project that Studio opens. Studio writes these files, so they aren't made for reading here.
-
 | File or folder | What it is |
 | --- | --- |
-| `Main.xaml` | The robot: all its steps in order |
-| `project.json` | The robot's name, its main file and the UiPath packages it uses |
-| `project.uiproj` | A short summary of the project for Studio |
-| `entry-points.json` | Tells UiPath which file to start with |
-| `.objects/` | The buttons and fields I pointed at. Studio picks the folder names |
-| `.settings/` | Studio's settings for the project, like how long to wait for a button (30 seconds) |
-| `.project/` and `.tmh/` | Small files Studio makes for itself |
-
-Studio also takes pictures of the screen while you build. Git skips them, because a picture can show other windows by accident.
+| [`LookUpCallers/`](LookUpCallers) | The project that Studio opens, with a list of its files |
