@@ -80,7 +80,7 @@ describe("the robot", { concurrency: Math.max(1, availableParallelism() - 1) }, 
   test("stops after a software update, says what's missing and saves no results", async () => {
     const run = await runRobot("--wait", "10", "--profile", await badDay("look-switch"));
     assert.equal(run.code, 1);
-    assert.match(run.problem, /^Stopped, and saved no results\. Waited 10 seconds for the name box \(#name-box\).+picture of the page in .+results-failure\.png/);
+    assert.match(run.problem, /^Stopped, and saved no results\. Waited 10 seconds for the name box \(#name-box\).+\nThere's a picture of the page in .+results-failure\.png/);
     assert.equal(run.results, null, "yesterday's results are gone");
     assert.equal(run.picture, true);
   });
@@ -98,9 +98,21 @@ describe("the robot", { concurrency: Math.max(1, availableParallelism() - 1) }, 
   }
 
   test("stops when the site is down", async () => {
-    const run = await runRobot("--site", "http://127.0.0.1:1/");
+    const closed = await startPracticeSite();
+    closed.stop();
+    const run = await runRobot("--site", closed.address);
     assert.equal(run.code, 1);
-    assert.match(run.problem, /^Stopped, and saved no results\./);
+    assert.match(run.problem, /^Stopped, and saved no results\. net::ERR_CONNECTION_REFUSED/);
+    assert.equal(run.results, null);
+  });
+
+  test("saves nothing when it stops halfway", async (t) => {
+    // The first callers get their answers. Then the payment of caller 0191 says $0.00.
+    const changed = await startPracticeSite({ "jobs-data.js": (code) => code.replace("card(659.2)", "card(0)") });
+    t.after(changed.stop);
+    const run = await runRobot("--site", changed.address);
+    assert.match(run.log, /0112 {2}completed, \$165/);
+    assert.match(run.problem, /Caller 0191: The rules don't say what to do with the amount "\$0\.00"/);
     assert.equal(run.results, null);
   });
 
@@ -153,6 +165,10 @@ describe("the robot", { concurrency: Math.max(1, availableParallelism() - 1) }, 
       (code) => code.replace("function startJobs() {", 'function startJobs() {\n  alert("Update tonight!");'), "0112", /Waited 10 seconds for the search box/],
     ["the list shows fewer jobs than the page says", "app.js",
       (code) => code.replace("replaceChildren(...jobs.map(", "replaceChildren(...jobs.slice(1).map("), "0112", /says 1 jobs, but the list has 0/],
+    ["the line above the list says some jobs are hidden", "logic.js",
+      (code) => code.replace("`${jobs} for ${phone}`", "`1 of ${jobs} for ${phone}`"), "0112", /Couldn't read the line above the list/],
+    ["the job's status stays empty", "app.js",
+      (code) => code.replace("status.textContent = job.status;", ""), "0112", /Waited 10 seconds for the job status/],
     ["the list shows another caller", "app.js",
       (code) => code.replace("show(findByPhone(JOBS, phone), phone)", "show([JOBS[0]], phone)"), "0112", /The list shows another caller's jobs/],
     ["another caller's job opens", "app.js",

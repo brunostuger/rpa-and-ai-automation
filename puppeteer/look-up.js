@@ -34,7 +34,7 @@ export async function lookUpCalls({ calls, site, names, seconds, show, profile, 
       page?.screenshot({ path: picture }).catch(() => null),
       setTimeout(5000, null, { ref: false }),
     ]);
-    if (taken) error.message += ` There's a picture of the page in ${picture}`;
+    if (taken) error.message += `\nThere's a picture of the page in ${picture}`;
     throw error;
   } finally {
     await browser.close();
@@ -58,7 +58,9 @@ async function lookUp(screen, call) {
   // The line has to name this caller, so an old answer never counts as the new one.
   const line = await screen.read("line above the list", ` for ${call.phone}`);
   const jobs = await screen.readList();
-  const count = line.startsWith("No jobs") ? 0 : parseInt(line);
+  // It can say "No jobs for", "1 job for" or "2 jobs for". Something like "1 of 2 jobs for" stops the robot.
+  const count = line.startsWith("No jobs for") ? 0 : Number(line.match(/^(\d+) jobs? for/)?.[1]);
+  if (Number.isNaN(count)) throw new Error("Couldn't read the line above the list. Did the page change?");
   if (jobs.length !== count) throw new Error(`The page says ${count} jobs, but the list has ${jobs.length}.`);
   // "No job found" is only true when the list can be trusted: every row has to name this caller
   // and have a date the robot can read.

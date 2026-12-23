@@ -41,6 +41,8 @@ The answers go to `results/results.csv`. Check them with `node ../checks/check.j
 
 It never sleeps for a fixed time. Each step waits until its part of the page is there and ready, up to 15 seconds, so it's quick on a quick day and patient on a slow one.
 
+One limit: it believes the first words a part shows. The practice site fills in each job and payment all at once, so that's safe here. On an app that first shows "Not paid yet" and changes it to "Card" a moment later, I'd add a check for that page.
+
 ## When something goes wrong
 
 It stops, says what it was waiting for, takes a picture of the page and saves no results:
@@ -48,7 +50,7 @@ It stops, says what it was waiting for, takes a picture of the page and saves no
 ```text
 Stopped, and saved no results. Waited 15 seconds for the name box (#name-box) on
 https://brunostuger.com/board/. Is the page down, very slow, or did it change?
-There's a picture of the page in results/results-failure.png
+There's a picture of the page in .../puppeteer/results/results-failure.png
 ```
 
 Two choices behind that:
