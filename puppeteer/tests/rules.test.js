@@ -21,7 +21,7 @@ test("a calls file from Windows reads the same", () => {
 
 test("a calls file the robot can't read stops it, and says which line", () => {
   const withLine = (line) => () => readCalls(`phone,date,time\n(213) 555-0112,12/15/2026,7:31 AM\n${line}\n`);
-  for (const line of ["213-555-0112,12/15/2026,7:31 AM", "(213) 555-0112,2026-12-15,7:31 AM", "(213) 555-0112,12/15/2026", "Dana"]) {
+  for (const line of ["213-555-0112,12/15/2026,7:31 AM", "(213) 555-0112,2026-12-15,7:31 AM", "(213) 555-0112,15/12/2026,7:31 AM", "(213) 555-0112,12/15/2026", "Dana"]) {
     assert.throws(withLine(line), /Line 3 of the calls file isn't a call/, line);
   }
   assert.throws(() => readCalls("number,day\n1,2"), /has to start with: phone,date,time/);
@@ -43,7 +43,7 @@ test("paid but no amount goes to a person", () => {
 
 test("words the rules don't know stop the robot instead of making it guess", () => {
   assert.throws(() => completed({ amount: "$100.00", method: "Visa" }), /payment by "Visa"/);
-  for (const amount of ["", "100", "$100", "$1,200.00", "-$20.00", "See notes"]) {
+  for (const amount of ["", "100", "$100", "$0.00", "$1,200.00", "-$20.00", "See notes"]) {
     assert.throws(() => completed({ amount, method: "Cash" }), /The rules don't say what to do with the amount/, amount);
   }
 });

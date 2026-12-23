@@ -1,9 +1,9 @@
 // Runs the robot in a real Chrome, without a window, against a local copy of the practice site.
-// Most of the time goes to waiting, so several tests run at once: more on a computer with more cores.
+// Most of the time goes to waiting, so several tests run at once: one less than the computer has cores.
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { availableParallelism, tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -16,7 +16,8 @@ import { startPracticeSite } from "./practice-server.js";
 
 const ROBOT = fileURLToPath(new URL("../robot.js", import.meta.url));
 const answers = readCsv(readFileSync(new URL("../../checks/answers.csv", import.meta.url), "utf8"));
-const calls = readCalls(readFileSync(new URL("../../checks/calls.csv", import.meta.url), "utf8"));
+const CALLS = new URL("../../checks/calls.csv", import.meta.url);
+const calls = readCalls(readFileSync(CALLS, "utf8"));
 const callFrom = (lastDigits) => calls.find((call) => call.phone.endsWith(lastDigits));
 
 let site;
@@ -33,23 +34,25 @@ async function badDay(...switches) {
   return profile;
 }
 
-// Runs the command the way a person does. There's always an old results file waiting, to see
-// that a failed run never leaves it there.
+// Runs the command the way a person does. There are always old results and an old picture waiting,
+// to see that a run never leaves them there.
 async function runRobot(...options) {
   const folder = mkdtempSync(join(tmpdir(), "robot-test-"));
   folders.push(folder);
   const out = join(folder, "results.csv");
+  const picture = join(folder, "results-failure.png");
   writeFileSync(out, "yesterday");
+  writeFileSync(picture, "yesterday");
   const { code, log, problem } = await new Promise((done) => {
     execFile(process.execPath, [ROBOT, "--site", site.address, "--out", out, ...options],
       (error, stdout, stderr) => done({ code: error?.code ?? 0, log: stdout, problem: stderr }));
   });
   const results = existsSync(out) ? readFileSync(out, "utf8") : null;
-  return { code, log, problem, results, picture: existsSync(join(folder, "results-failure.png")) };
+  return { code, log, problem, results, picture: existsSync(picture) };
 }
 
 // Runs only the part that looks callers up, with other names or another copy of the site.
-function lookUp(lastDigits, { address = site.address, names = NAMES.today, seconds = 5, profile } = {}) {
+function lookUp(lastDigits, { address = site.address, names = NAMES.today, seconds = 10, profile } = {}) {
   const folder = mkdtempSync(join(tmpdir(), "robot-test-"));
   folders.push(folder);
   return lookUpCalls({
@@ -64,7 +67,7 @@ function assertPerfect(run) {
   assert.equal(report(grade(answers, readCsv(run.results))), "18 of 18 right.");
 }
 
-describe("the robot", { concurrency: true }, () => {
+describe("the robot", { concurrency: Math.max(1, availableParallelism() - 1) }, () => {
   test("gets all 18 right on a normal day", async () => {
     const run = await runRobot();
     assertPerfect(run);
@@ -75,9 +78,9 @@ describe("the robot", { concurrency: true }, () => {
   });
 
   test("stops after a software update, says what's missing and saves no results", async () => {
-    const run = await runRobot("--wait", "3", "--profile", await badDay("look-switch"));
+    const run = await runRobot("--wait", "10", "--profile", await badDay("look-switch"));
     assert.equal(run.code, 1);
-    assert.match(run.problem, /^Stopped, and saved no results\. Waited 3 seconds for the name box \(#name-box\).+picture of the page in .+results-failure\.png/);
+    assert.match(run.problem, /^Stopped, and saved no results\. Waited 10 seconds for the name box \(#name-box\).+picture of the page in .+results-failure\.png/);
     assert.equal(run.results, null, "yesterday's results are gone");
     assert.equal(run.picture, true);
   });
@@ -110,7 +113,17 @@ describe("the robot", { concurrency: true }, () => {
   test("says what's wrong with an option it doesn't know", async () => {
     assert.match((await runRobot("--names", "tomorrow")).problem, /--names takes one of: today, after-update/);
     assert.match((await runRobot("--wait", "soon")).problem, /--wait takes a number of seconds/);
-    assert.match((await runRobot("--sho")).problem, /Unknown option '--sho'/);
+    assert.match((await runRobot("--sho")).problem, /^The robot didn't start\. Unknown option '--sho'/);
+  });
+
+  test("never overwrites the calls file", async () => {
+    const folder = mkdtempSync(join(tmpdir(), "robot-test-"));
+    folders.push(folder);
+    const copy = join(folder, "calls.csv");
+    copyFileSync(CALLS, copy);
+    const run = await runRobot("--calls", copy, "--out", copy);
+    assert.match(run.problem, /--out is the calls file/);
+    assert.deepEqual(readFileSync(copy), readFileSync(CALLS));
   });
 
   // The dangerous mistake is a wrong answer that looks right. For example: if the list has a new
@@ -132,19 +145,27 @@ describe("the robot", { concurrency: true }, () => {
   const surprises = [
     ["the sign-in is refused", "logic.js",
       (code) => code.replace('=== "yellow-truck"', '=== "new password"'), "0112", /^Error: The sign-in didn't open the jobs page/],
-    ["the dates are written another way", "jobs-data.js",
+    ["the dates have a short year", "jobs-data.js",
       (code) => code.replaceAll('/2026"', '/26"'), "0112", /Couldn't read the date "12\/15\/26" on the list/],
+    ["the dates start with the day", "jobs-data.js",
+      (code) => code.replaceAll("12/15/2026", "15/12/2026"), "0112", /Couldn't read the date "15\/12\/2026" on the list/],
+    ["a pop-up blocks the page", "app.js",
+      (code) => code.replace("function startJobs() {", 'function startJobs() {\n  alert("Update tonight!");'), "0112", /Waited 10 seconds for the search box/],
     ["the list shows fewer jobs than the page says", "app.js",
       (code) => code.replace("replaceChildren(...jobs.map(", "replaceChildren(...jobs.slice(1).map("), "0112", /says 1 jobs, but the list has 0/],
-    ["another job opens", "app.js",
+    ["the list shows another caller", "app.js",
+      (code) => code.replace("show(findByPhone(JOBS, phone), phone)", "show([JOBS[0]], phone)"), "0112", /The list shows another caller's jobs/],
+    ["another caller's job opens", "app.js",
       (code) => code.replace("`job?job=${job.number}`", "`job?job=${job.number - 1}`"), "0112", /The wrong job opened/],
+    ["the same caller's job from another day opens", "app.js",
+      (code) => code.replace("`job?job=${job.number}`", "`job?job=${job.number + 16}`"), "0125", /The wrong job opened/],
     ["the payment has a word the rules don't know", "logic.js",
       (code) => code.replace('payment.paidBy ?? "Not paid yet"', '"Visa"'), "0112", /payment by "Visa"/],
     ["the amount is written another way", "logic.js",
       (code) => code.replace("`$${amount.toFixed(2)}`", "`USD ${amount}`"), "0112", /the amount "USD 169.95"/],
   ];
   for (const [name, file, change, caller, message] of surprises) {
-    test(`stops when ${name}`, async (t) => {
+    test(`stops when ${name}`, { timeout: 60_000 }, async (t) => {
       const original = readFileSync(new URL(`../../practice-site/${file}`, import.meta.url), "utf8");
       assert.notEqual(change(original), original, "the change has to change something");
       const changed = await startPracticeSite({ [file]: change });

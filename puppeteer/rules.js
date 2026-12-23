@@ -2,11 +2,11 @@
 // write the results file. They're the rules in checks/README.md.
 
 // One line of the calls file, like: (213) 555-0112,12/15/2026,7:31 AM
-const CALL = /^(\(\d{3}\) \d{3}-\d{4}),(\d\d\/\d\d\/\d{4}),(\d{1,2}:\d\d [AP]M)$/;
+const CALL = /^(\(\d{3}\) \d{3}-\d{4}),([\d/]+),(\d{1,2}:\d\d [AP]M)$/;
 
-// A date the way the calls file and the dispatch app write it, like 12/15/2026.
+// A date the way the calls file and the dispatch app write it: month, day, year, like 12/15/2026.
 export function isDate(text) {
-  return /^\d\d\/\d\d\/\d{4}$/.test(text);
+  return /^(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\/\d{4}$/.test(text);
 }
 
 // Reads the calls file. A line the robot can't read stops it, so no call is ever skipped quietly.
@@ -16,7 +16,7 @@ export function readCalls(text) {
   if (lines.length === 0) throw new Error("The calls file has no calls.");
   const calls = lines.map((line, place) => {
     const found = line.match(CALL);
-    if (!found) throw new Error(`Line ${place + 2} of the calls file isn't a call.`);
+    if (!found || !isDate(found[2])) throw new Error(`Line ${place + 2} of the calls file isn't a call.`);
     const [, phone, date, time] = found;
     return { phone, date, time };
   });
@@ -46,8 +46,9 @@ export const CANCELED = { result: "canceled", amount: "0", reason: "" };
 // Turns the words of the payment window into the answer for a completed job.
 export function completed({ amount, method }) {
   if (amount === "Not entered") return leaveToPerson("paid but no amount");
-  if (!/^\$\d+\.\d\d$/.test(amount)) throw new Error(`The rules don't say what to do with the amount "${amount}".`);
-  const paid = Number(amount.slice(1));
+  const paid = Number(amount.match(/^\$(\d+\.\d\d)$/)?.[1]);
+  // $0.00 stops it too: a finished job that cost nothing is more likely a page that isn't ready.
+  if (!(paid > 0)) throw new Error(`The rules don't say what to do with the amount "${amount}".`);
   if (method === "Card") {
     // The customer paid the price plus a 3% card fee, so the price is the amount divided by 1.03.
     return { result: "completed", amount: String(Math.round(paid / 1.03)), reason: "" };

@@ -1,7 +1,7 @@
 // The robot's command: reads the day's calls, looks each caller up on the practice dispatch site
 // and saves the answers. How to run it: node robot.js   (add --show to watch it work)
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { lookUpCalls } from "./look-up.js";
@@ -22,8 +22,8 @@ const OPTIONS = {
 
 const inWords = ({ result, amount, reason }) => (result === "person" ? `for a person: ${reason}` : `${result}, $${amount}`);
 
-async function run() {
-  const { values: options } = parseArgs({ options: OPTIONS });
+async function run(options) {
+  if (resolve(options.out) === resolve(options.calls)) throw new Error("--out is the calls file, and it would be overwritten.");
 
   // Yesterday's answers go away first. If this run fails, nobody can mistake them for today's.
   const picture = options.out.replace(/(\.csv)?$/, "-failure.png");
@@ -32,7 +32,7 @@ async function run() {
   rmSync(picture, { force: true });
 
   const seconds = Number(options.wait);
-  if (!(seconds >= 1 && seconds <= 300)) throw new Error("--wait takes a number of seconds, from 1 to 300");
+  if (!(seconds >= 1 && seconds <= 120)) throw new Error("--wait takes a number of seconds, from 1 to 120");
   if (!Object.hasOwn(NAMES, options.names)) throw new Error(`--names takes one of: ${Object.keys(NAMES).join(", ")}`);
 
   const calls = readCalls(readFileSync(options.calls, "utf8"));
@@ -58,8 +58,16 @@ async function run() {
   console.log(`Saved in ${options.out}`);
 }
 
+let options;
 try {
-  await run();
+  options = parseArgs({ options: OPTIONS }).values;
+} catch (error) {
+  console.error(`The robot didn't start. ${error.message}`);
+  process.exit(1);
+}
+
+try {
+  await run(options);
 } catch (error) {
   console.error(`Stopped, and saved no results. ${error.message}`);
   process.exitCode = 1;

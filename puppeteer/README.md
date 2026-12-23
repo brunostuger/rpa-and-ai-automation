@@ -53,8 +53,8 @@ There's a picture of the page in results/results-failure.png
 
 Two choices behind that:
 
-- **All or nothing.** Half a list looks just like a whole one, so the file is only written when every caller has an answer. Yesterday's file is deleted first, so nobody can mistake it for today's.
-- **No guessing.** A payment type the rules don't mention, or a page that contradicts itself, stops the robot. A wrong number that looks right is worse than no number.
+- **All or nothing.** Half a list looks just like a whole one, so the file is only written when every caller has an answer. Yesterday's file is deleted when the robot starts, so nobody can mistake it for today's.
+- **No guessing.** A payment type the rules don't mention, a date it can't read, or a page that contradicts itself stops the robot. A job status it doesn't know goes to a person, because the rules say so. A wrong number that looks right is worse than no number.
 
 ## Measured
 
@@ -84,7 +84,7 @@ On 2026-12-23, on my Mac with home internet, against the live practice site. Fiv
 | `measure.js` | Runs the robot 20 times on the live practice site, times it and grades every run |
 | `measured-runs.csv` | What `measure.js` wrote down: one line per run |
 | [`tests/`](tests) | The tests |
-| `package.json` | The robot's name, its one package (Puppeteer) and the test command |
+| `package.json` | The robot's name, its one package (Puppeteer) and the test command. `allowScripts` lets Puppeteer download its Chrome when you run `npm install` |
 | `package-lock.json` | The exact version of every package, so every computer gets the same ones |
 
 Two more folders show up when you use it, and git doesn't save them: `node_modules/` (the packages) and `results/`.

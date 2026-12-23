@@ -33,7 +33,7 @@ $ node checks/check.js results.csv
 
 ## The Puppeteer robot
 
-It signs in, searches each caller, opens the job from that day, reads the status and the payment, and leaves the unclear ones to a person. When something on the page isn't what it expects, it stops, says why and saves nothing, because a wrong number that looks right is worse than no number.
+It signs in, searches each caller, opens the job from that day, reads the status and the payment, and leaves the unclear ones to a person. When it can't find or can't trust something on the page, it stops, says why and saves nothing, because a wrong number that looks right is worse than no number.
 
 | Kind of day | Right answers | Time |
 | --- | --- | --- |

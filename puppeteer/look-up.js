@@ -1,5 +1,6 @@
 // The part that works like a person: it opens Chrome, signs in and looks up one caller after
 // another. It only reads. It never changes anything in the dispatch app.
+import { setTimeout } from "node:timers/promises";
 import { TimeoutError } from "puppeteer";
 import { openChrome } from "./chrome.js";
 import { CANCELED, completed, isDate, leaveToPerson, shortPhone } from "./rules.js";
@@ -28,8 +29,11 @@ export async function lookUpCalls({ calls, site, names, seconds, show, profile, 
     }
     return answers;
   } catch (error) {
-    // The picture is a bonus. If Chrome itself is gone there is none, and the error matters more.
-    const taken = await page?.screenshot({ path: picture }).catch(() => null);
+    // The picture is a bonus: if it can't be taken in 5 seconds, the error goes on without it.
+    const taken = await Promise.race([
+      page?.screenshot({ path: picture }).catch(() => null),
+      setTimeout(5000, null, { ref: false }),
+    ]);
     if (taken) error.message += ` There's a picture of the page in ${picture}`;
     throw error;
   } finally {
@@ -56,7 +60,9 @@ async function lookUp(screen, call) {
   const jobs = await screen.readList();
   const count = line.startsWith("No jobs") ? 0 : parseInt(line);
   if (jobs.length !== count) throw new Error(`The page says ${count} jobs, but the list has ${jobs.length}.`);
-  // Without this, a new way of writing dates would look like "no job that day" for everybody.
+  // "No job found" is only true when the list can be trusted: every row has to name this caller
+  // and have a date the robot can read.
+  if (!jobs.every((job) => job.words.includes(call.phone))) throw new Error("The list shows another caller's jobs.");
   if (!jobs.every((job) => isDate(job.date))) {
     throw new Error(`Couldn't read the date "${jobs.find((job) => !isDate(job.date)).date}" on the list. Did the page change?`);
   }
@@ -128,13 +134,14 @@ class Screen {
       .wait());
   }
 
-  // Reads the date of each job on the list, and remembers which row it's in. An empty list is
+  // Reads each row of the list: which row it is, all its words, and its date. An empty list is
   // hidden on this page, so this is the one part that doesn't have to be visible.
   readList() {
     return this.use("list of jobs", (found) => found
       .setVisibility(null)
       .map((table, dateColumn) => [...table.tBodies[0].rows].map((row, place) => ({
         row: place + 1,
+        words: row.textContent,
         date: row.querySelector(dateColumn)?.textContent ?? "",
       })), this.names["date column"])
       .wait());
