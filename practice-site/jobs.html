@@ -24,35 +24,39 @@
         <label><input type="checkbox" role="switch" id="look-switch" autocomplete="off"> New look</label>
       </div>
     </aside>
+    <noscript><p class="message">This page needs JavaScript. Please turn it on and reload.</p></noscript>
 
-    <header class="bar">
-      <p class="brand"><b>BSV Towing</b> Dispatch</p>
-      <button type="button" class="quiet" id="sign-out-button">Sign out</button>
-    </header>
+    <!-- The app itself. It's in a template, which the browser doesn't show, until app.js puts it
+         on the page. That way "New look" never shows the old buttons first. -->
+    <template id="app">
+      <header class="bar">
+        <p class="brand"><b>BSV Towing</b> Dispatch</p>
+        <button type="button" class="quiet" id="sign-out-button">Sign out</button>
+      </header>
 
-    <main>
-      <noscript><p class="message">This page needs JavaScript. Please turn it on and reload.</p></noscript>
-      <div class="page-head">
-        <h1>Jobs</h1>
-        <form id="search-form" class="search" role="search" novalidate>
-          <label for="phone-box">Phone number</label>
-          <div class="search-row">
-            <input id="phone-box" type="tel" autocomplete="off" placeholder="(213) 555-0112">
-            <button type="submit" class="main-button" id="search-button">Search</button>
-            <button type="button" id="all-jobs-button">Show all jobs</button>
-          </div>
-        </form>
-      </div>
+      <main>
+        <div class="page-head">
+          <h1>Jobs</h1>
+          <form id="search-form" class="search" role="search" novalidate>
+            <label for="phone-box">Phone number</label>
+            <div class="search-row">
+              <input id="phone-box" type="tel" autocomplete="off" placeholder="(213) 555-0112">
+              <button type="submit" class="main-button" id="search-button">Search</button>
+              <button type="button" id="all-jobs-button">Show all jobs</button>
+            </div>
+          </form>
+        </div>
 
-      <p class="count" id="count-line" role="status"></p>
-      <table id="jobs-table" aria-label="Jobs">
-        <thead><tr></tr></thead>
-        <tbody></tbody>
-      </table>
-    </main>
+        <p class="count" id="count-line" role="status"></p>
+        <table id="jobs-table" aria-label="Jobs">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </main>
 
-    <footer class="foot">
-      <p>A practice site by <a href="https://brunostuger.com">Bruno Stuger</a>, where software robots learn office work. <a href="https://github.com/brunostuger/rpa-and-ai-automation">See the code</a></p>
-    </footer>
+      <footer class="foot">
+        <p>A practice site by <a href="https://brunostuger.com">Bruno Stuger</a>, where software robots learn office work. <a href="https://github.com/brunostuger/rpa-and-ai-automation">See the code</a></p>
+      </footer>
+    </template>
   </body>
 </html>

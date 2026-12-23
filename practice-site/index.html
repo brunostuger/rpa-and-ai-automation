@@ -24,39 +24,43 @@
         <label><input type="checkbox" role="switch" id="look-switch" autocomplete="off"> New look</label>
       </div>
     </aside>
+    <noscript><p class="message">This page needs JavaScript. Please turn it on and reload.</p></noscript>
 
-    <header class="bar">
-      <p class="brand"><b>BSV Towing</b> Dispatch</p>
-    </header>
+    <!-- The app itself. It's in a template, which the browser doesn't show, until app.js puts it
+         on the page. That way "New look" never shows the old buttons first. -->
+    <template id="app">
+      <header class="bar">
+        <p class="brand"><b>BSV Towing</b> Dispatch</p>
+      </header>
 
-    <main class="sign-in">
-      <noscript><p class="message">This page needs JavaScript. Please turn it on and reload.</p></noscript>
-      <section class="card" aria-labelledby="page-title">
-        <h1 id="page-title">Sign in</h1>
-        <form id="sign-in-form">
-          <label for="name-box">Name</label>
-          <input id="name-box" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-          <label for="password-box">Password</label>
-          <input id="password-box" type="password" autocomplete="off" required>
-          <p class="message" id="sign-in-message" role="alert"></p>
-          <button type="submit" class="main-button" id="sign-in-button">Sign in</button>
-        </form>
-      </section>
+      <main class="sign-in">
+        <section class="card" aria-labelledby="page-title">
+          <h1 id="page-title">Sign in</h1>
+          <form id="sign-in-form">
+            <label for="name-box">Name</label>
+            <input id="name-box" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+            <label for="password-box">Password</label>
+            <input id="password-box" type="password" autocomplete="off" required>
+            <p class="message" id="sign-in-message" role="alert"></p>
+            <button type="submit" class="main-button" id="sign-in-button">Sign in</button>
+          </form>
+        </section>
 
-      <section class="note" aria-labelledby="note-title">
-        <h2 id="note-title">Practice sign-in</h2>
-        <dl>
-          <dt>Name</dt><dd>dispatch</dd>
-          <dt>Password</dt><dd>yellow-truck</dd>
-        </dl>
-        <p>Use only these. Nothing you type here is sent or saved.</p>
-        <h2>The job to practice</h2>
-        <p>A towing company wants to know what each ad call brought in. Look up the caller's phone number, open the job, read the status and open the payment. Try <span class="one-line">(213) 555-0112</span>.</p>
-      </section>
-    </main>
+        <section class="note" aria-labelledby="note-title">
+          <h2 id="note-title">Practice sign-in</h2>
+          <dl>
+            <dt>Name</dt><dd>dispatch</dd>
+            <dt>Password</dt><dd>yellow-truck</dd>
+          </dl>
+          <p>Use only these. Nothing you type here is sent or saved.</p>
+          <h2>The job to practice</h2>
+          <p>A towing company wants to know what each ad call brought in. Look up the caller's phone number, open the job, read the status and open the payment. Try <span class="one-line">(213) 555-0112</span>.</p>
+        </section>
+      </main>
 
-    <footer class="foot">
-      <p>A practice site by <a href="https://brunostuger.com">Bruno Stuger</a>, where software robots learn office work. <a href="https://github.com/brunostuger/rpa-and-ai-automation">See the code</a></p>
-    </footer>
+      <footer class="foot">
+        <p>A practice site by <a href="https://brunostuger.com">Bruno Stuger</a>, where software robots learn office work. <a href="https://github.com/brunostuger/rpa-and-ai-automation">See the code</a></p>
+      </footer>
+    </template>
   </body>
 </html>

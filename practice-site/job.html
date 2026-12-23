@@ -24,52 +24,56 @@
         <label><input type="checkbox" role="switch" id="look-switch" autocomplete="off"> New look</label>
       </div>
     </aside>
+    <noscript><p class="message">This page needs JavaScript. Please turn it on and reload.</p></noscript>
 
-    <header class="bar">
-      <p class="brand"><b>BSV Towing</b> Dispatch</p>
-      <button type="button" class="quiet" id="sign-out-button">Sign out</button>
-    </header>
+    <!-- The app itself. It's in a template, which the browser doesn't show, until app.js puts it
+         on the page. That way "New look" never shows the old buttons first. -->
+    <template id="app">
+      <header class="bar">
+        <p class="brand"><b>BSV Towing</b> Dispatch</p>
+        <button type="button" class="quiet" id="sign-out-button">Sign out</button>
+      </header>
 
-    <main>
-      <noscript><p class="message">This page needs JavaScript. Please turn it on and reload.</p></noscript>
-      <p><a id="back-link" href="jobs">Back to jobs</a></p>
-      <p class="count" id="job-message" role="status"></p>
+      <main>
+        <p><a id="back-link" href="jobs">Back to jobs</a></p>
+        <p class="count" id="job-message" role="status"></p>
 
-      <article class="ticket" id="ticket" aria-labelledby="job-title" hidden>
-        <div class="ticket-head">
-          <h1 id="job-title"></h1>
-          <dl class="stamp"><dt>Status</dt><dd id="job-status"></dd></dl>
-        </div>
-        <dl class="facts">
-          <div><dt>Date</dt><dd id="job-date"></dd></div>
-          <div><dt>Time</dt><dd id="job-time"></dd></div>
-          <div><dt>Customer</dt><dd id="job-customer"></dd></div>
-          <div><dt>Phone</dt><dd id="job-phone"></dd></div>
-          <div class="wide"><dt>Vehicle</dt><dd id="job-vehicle"></dd></div>
-          <div><dt>From</dt><dd id="job-from"></dd></div>
-          <div><dt>To</dt><dd id="job-to"></dd></div>
-        </dl>
-        <div class="ticket-foot">
-          <p id="no-payment" hidden>There's no payment on this job.</p>
-          <button type="button" class="main-button" id="payment-button" hidden>Open payment</button>
-        </div>
-      </article>
+        <article class="ticket" id="ticket" aria-labelledby="job-title" hidden>
+          <div class="ticket-head">
+            <h1 id="job-title"></h1>
+            <dl class="stamp"><dt>Status</dt><dd id="job-status"></dd></dl>
+          </div>
+          <dl class="facts">
+            <div><dt>Date</dt><dd id="job-date"></dd></div>
+            <div><dt>Time</dt><dd id="job-time"></dd></div>
+            <div><dt>Customer</dt><dd id="job-customer"></dd></div>
+            <div><dt>Phone</dt><dd id="job-phone"></dd></div>
+            <div class="wide"><dt>Vehicle</dt><dd id="job-vehicle"></dd></div>
+            <div><dt>From</dt><dd id="job-from"></dd></div>
+            <div><dt>To</dt><dd id="job-to"></dd></div>
+          </dl>
+          <div class="ticket-foot">
+            <p id="no-payment" hidden>There's no payment on this job.</p>
+            <button type="button" class="main-button" id="payment-button" hidden>Open payment</button>
+          </div>
+        </article>
 
-      <dialog id="payment-window" aria-labelledby="payment-title">
-        <h2 id="payment-title">Payment</h2>
-        <p id="payment-message" role="status"></p>
-        <dl id="payment-facts" hidden>
-          <div><dt>Amount</dt><dd id="payment-amount"></dd></div>
-          <div><dt>Paid by</dt><dd id="payment-paid-by"></dd></div>
-          <div><dt>Balance due</dt><dd id="payment-balance"></dd></div>
-        </dl>
-        <p class="small">Card payments include a 3% card fee.</p>
-        <button type="button" id="close-button">Close</button>
-      </dialog>
-    </main>
+        <dialog id="payment-window" aria-labelledby="payment-title">
+          <h2 id="payment-title">Payment</h2>
+          <p id="payment-message" role="status"></p>
+          <dl id="payment-facts" hidden>
+            <div><dt>Amount</dt><dd id="payment-amount"></dd></div>
+            <div><dt>Paid by</dt><dd id="payment-paid-by"></dd></div>
+            <div><dt>Balance due</dt><dd id="payment-balance"></dd></div>
+          </dl>
+          <p class="small">Card payments include a 3% card fee.</p>
+          <button type="button" id="close-button">Close</button>
+        </dialog>
+      </main>
 
-    <footer class="foot">
-      <p>A practice site by <a href="https://brunostuger.com">Bruno Stuger</a>, where software robots learn office work. <a href="https://github.com/brunostuger/rpa-and-ai-automation">See the code</a></p>
-    </footer>
+      <footer class="foot">
+        <p>A practice site by <a href="https://brunostuger.com">Bruno Stuger</a>, where software robots learn office work. <a href="https://github.com/brunostuger/rpa-and-ai-automation">See the code</a></p>
+      </footer>
+    </template>
   </body>
 </html>

@@ -95,6 +95,7 @@ button:disabled { opacity: .6; cursor: default; }
 .main-button:hover { background: var(--blue-dark); }
 .message { color: var(--stopped); font-weight: 500; }
 .message:empty { display: none; }
+noscript .message { padding: 2rem var(--side); }
 
 /* Sign-in page */
 .sign-in { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 26rem); gap: 2rem 4rem; align-items: start; }

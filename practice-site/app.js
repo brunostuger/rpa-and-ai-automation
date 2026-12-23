@@ -45,10 +45,6 @@ function startSwitches() {
 }
 
 function startSignIn() {
-  if (recall("sessionStorage", SIGNED_IN)) {
-    location.replace("jobs");
-    return;
-  }
   const name = byId("name-box");
   const password = byId("password-box");
   const message = byId("sign-in-message");
@@ -65,7 +61,8 @@ function startSignIn() {
       } else if (!remember("sessionStorage", SIGNED_IN, "yes")) {
         message.textContent = "Your browser doesn't let this site remember that you signed in. Allow site data for it and try again.";
       } else {
-        location.assign("jobs");
+        // replace, so the Back button doesn't come back to the sign-in page.
+        location.replace("jobs");
       }
     });
   });
@@ -197,22 +194,30 @@ function applyNewLook() {
   }
 }
 
-const page = document.body.dataset.page;
-startSwitches();
-if (page === "sign-in") {
-  startSignIn();
-} else if (!recall("sessionStorage", SIGNED_IN)) {
-  location.replace("./");
-} else {
-  byId("sign-out-button").addEventListener("click", () => {
-    sessionStorage.removeItem(SIGNED_IN);
-    location.assign("./");
-  });
-  if (page === "jobs") startJobs();
-  if (page === "job") startJob();
+// Takes the app out of its template and starts it. The browser does all of this in one go, so
+// nobody, not even a fast robot, sees the page before its parts have the right names.
+function openPage(page) {
+  byId("app").replaceWith(byId("app").content);
+  if (page === "sign-in") {
+    startSignIn();
+  } else {
+    byId("sign-out-button").addEventListener("click", () => {
+      sessionStorage.removeItem(SIGNED_IN);
+      location.assign("./");
+    });
+    if (page === "jobs") startJobs();
+    if (page === "job") startJob();
+  }
+  // Last, because the code above finds each part by the id it has today.
+  if (newLook) applyNewLook();
 }
-// Last, because the code above finds each part by the id it has today.
-if (newLook) applyNewLook();
+
+startSwitches();
+const page = document.body.dataset.page;
+const signedIn = Boolean(recall("sessionStorage", SIGNED_IN));
+if (page === "sign-in" && signedIn) location.replace("jobs");
+else if (page !== "sign-in" && !signedIn) location.replace("./");
+else openPage(page);
 
 // The Back button can bring back a page exactly as it was left, with the switches in their old
 // position or after signing out. Load it again.
