@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { grade, readCsv, report } from "../checks/check.js";
+import { grade, readCsv, report } from "../checks/grade.js";
 
 const ANSWERS_FILE = fileURLToPath(new URL("../checks/answers.csv", import.meta.url));
 const CHECKER = fileURLToPath(new URL("../checks/check.js", import.meta.url));

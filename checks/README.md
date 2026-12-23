@@ -6,7 +6,8 @@ Everything a robot needs to be tested fairly: the same calls, the same rules and
 | --- | --- |
 | `calls.csv` | The day's 20 ad calls: phone, date and time. This is what a robot starts with |
 | `answers.csv` | The answer sheet: the right result for each of the 18 callers. A robot never reads it |
-| `check.js` | The checker. It compares a robot's file with the answer sheet |
+| `check.js` | The command that checks a robot's file |
+| `grade.js` | The grading itself: it reads the file, compares it with the answer sheet and explains each mistake |
 
 All the people, phone numbers and prices are made up.
 

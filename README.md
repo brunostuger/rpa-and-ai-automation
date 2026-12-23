@@ -45,7 +45,7 @@ $ node checks/check.js results.csv
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 24.2 or newer. Nothing to install.
+You need [Node.js](https://nodejs.org) (I use version 26). There's nothing else to install.
 
 ```bash
 node --test

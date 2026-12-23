@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { readCsv } from "../checks/check.js";
+import { readCsv } from "../checks/grade.js";
 import { JOBS } from "../practice-site/jobs-data.js";
 import {
   COLUMNS, NEW_COLUMNS, NEW_NAMES, countLine, findByNumber, findByPhone, money, paymentWords, readPhone,
@@ -158,6 +158,16 @@ test("the new look renames parts that exist, and never reuses a name", () => {
     assert.ok(!allIds.includes(id), `${id} is already taken`);
   }
   assert.deepEqual(NEW_COLUMNS.map(([, fact]) => fact).sort(), COLUMNS.map(([, fact]) => fact).sort());
+});
+
+// If an old button were on the page before app.js runs, a fast robot could click it, and the
+// "New look" test would pass on one run and fail on the next.
+test("nothing the new look renames is on the page before the script runs", () => {
+  for (const [name, page] of Object.entries(PAGES)) {
+    const beforeScript = page.replace(/<template id="app">[\s\S]+<\/template>/, "");
+    assert.notEqual(beforeScript, page, name);
+    for (const oldId of Object.keys(NEW_NAMES)) assert.ok(!beforeScript.includes(`"${oldId}"`), `${name}: ${oldId}`);
+  }
 });
 
 test("every part the script looks for is on a page", () => {
