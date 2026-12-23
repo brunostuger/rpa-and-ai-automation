@@ -12,5 +12,12 @@ node_modules/
 # Made by the robots on each run: their answers, and a picture when something goes wrong
 puppeteer/results/
 
+# Made by UiPath Studio on this computer: downloaded parts, and pictures of the screen while building.
+# A picture can show other windows by accident, so none of them go to GitHub.
+uipath/**/.local/
+uipath/**/.screenshots/
+uipath/**/.images/
+uipath/**/.storage/
+
 # Mac
 .DS_Store
