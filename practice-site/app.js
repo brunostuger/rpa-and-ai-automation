@@ -42,6 +42,7 @@ function startSwitches() {
       location.reload();
     });
   }
+  document.querySelector(".switches").hidden = false; // now they can be clicked
 }
 
 function startSignIn() {

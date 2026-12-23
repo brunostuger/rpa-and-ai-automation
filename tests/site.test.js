@@ -222,6 +222,7 @@ test("every page says it's a practice site, has the two switches and stays out o
     assert.match(page, /Practice site\. Made-up company, made-up data\./, name);
     assert.match(page, /<meta name="robots" content="noindex">/, name);
     assert.equal(strip(page), strip(PAGES["index.html"]), name);
+    assert.match(page, /<div class="switches" hidden>/, `${name}: a switch nobody listens to yet can't be clicked`);
     assert.doesNotMatch(page, /<script(?![^>]* src=)|<style| style=| on\w+=/, `${name}: _headers blocks code written inside a page`);
   }
   const notFound = read("practice-site/404.html");

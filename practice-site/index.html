@@ -16,10 +16,11 @@
   </head>
   <body data-page="sign-in">
     <!-- The strip at the top is the same on every page. The two switches change how the app
-         behaves, so we can see what a robot does on a bad day. -->
+         behaves, so we can see what a robot does on a bad day. They show up once app.js is
+         ready for them, so a quick click never gets lost. -->
     <aside class="strip" aria-label="Practice settings">
       <p>Practice site. Made-up company, made-up data.</p>
-      <div class="switches">
+      <div class="switches" hidden>
         <label><input type="checkbox" role="switch" id="slow-switch" autocomplete="off"> Slow page</label>
         <label><input type="checkbox" role="switch" id="look-switch" autocomplete="off"> New look</label>
       </div>

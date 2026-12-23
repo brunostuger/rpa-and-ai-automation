@@ -176,10 +176,10 @@ dialog::backdrop { background: rgb(22 32 41 / .6); }
 [data-look="new"] .ticket-foot:not(:has(p:not([hidden]))) { display: none; }
 
 /* Small screens: the list keeps the columns that matter most */
-@media (max-width: 60rem) {
+@media (width < 60rem) {
   .col-vehicle { display: none; }
 }
-@media (max-width: 44rem) {
+@media (width < 44rem) {
   .col-time, .col-customer { display: none; }
   .sign-in { grid-template-columns: minmax(0, 1fr); }
   .note { padding-top: 0; }
@@ -190,7 +190,7 @@ dialog::backdrop { background: rgb(22 32 41 / .6); }
   .ticket { padding: 2rem 1.25rem 1.5rem; }
   .ticket-head h1 { font-size: 2rem; }
 }
-@media (max-width: 27rem) {
+@media (width < 27rem) {
   .col-number { display: none; }
   th, td { padding-inline: .25rem; }
   td.col-phone { white-space: normal; }
