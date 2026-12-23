@@ -34,7 +34,7 @@ One row per caller, in any order:
 
 ## The traps
 
-- Four unclear callers, one for each reason above. One of them has a payment, so a robot that skips the status would write down $75.
+- Four unclear callers, one for each reason above. One of them shows a $75 payment next to a status the rules don't mention ("Gone on arrival": the driver got there and the car was gone), so a robot that skips the status would write down $75.
 - Two callers also have a job on another day. Opening the first job on the list gives a wrong answer for one of them.
 - One card payment is big enough that taking off 3% and dividing by 1.03 give different answers.
 - Two completed jobs aren't paid yet.

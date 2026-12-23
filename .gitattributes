@@ -1,0 +1,2 @@
+# Keeps the same line endings in every copy of this project, on Windows too, so the tests agree.
+* text=auto eol=lf

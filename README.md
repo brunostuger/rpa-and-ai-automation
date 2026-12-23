@@ -41,17 +41,18 @@ $ node checks/check.js results.csv
 | [`.github/workflows/`](.github/workflows) | Runs the tests on GitHub every time the code changes |
 | `wrangler.jsonc` | Settings for Cloudflare, which hosts the practice site |
 | `package.json` | Tells Node.js how to read the code and how to run the tests. There are no packages to install |
+| `.gitattributes` | Keeps the files the same on Windows, Mac and Linux |
 | `.gitignore` | Files git never saves, like secret files and Mac folder settings |
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) (I use version 26). There's nothing else to install.
+You need [Node.js](https://nodejs.org) (I use version 26).
 
 ```bash
 node --test
 ```
 
-To open the practice site from your own computer:
+To open the practice site from your own computer, start a small web server. The first time, npx asks to download it:
 
 ```bash
 npx http-server practice-site -a 127.0.0.1 -p 8080 -c-1
