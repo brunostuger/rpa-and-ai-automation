@@ -67,7 +67,7 @@ On 2026-12-23, on my Mac with home internet, against the live practice site. Fiv
 | New look: a software update renamed the buttons | None. It stopped and saved nothing, all 5 runs | 17 seconds until it stopped |
 | New look, after the repair | 18 of 18, all 5 runs | 10.5 seconds |
 
-**The repair took 54 seconds.** I gave a fresh Claude Code helper the broken robot, its error message and the updated page. It knew that `names.js` was the place to look, and it wasn't allowed to open the practice site's code. It changed 13 of the 15 names in `names.js`, and the next run got all 18 right. Those names are the `after-update` list, and `node robot.js --names after-update` uses them. That's an AI's time. I haven't timed a person.
+**The repair took 54 seconds.** I gave a fresh Claude Code helper the broken robot, its error message and the updated page. It knew that `names.js` was the place to look, and it wasn't allowed to open the practice site's code. It changed 13 names in `names.js`, and the next run got all 18 right. Those names are the `after-update` list, and `node robot.js --names after-update` uses them. That's an AI's time. I haven't timed a person.
 
 **Building it:** Claude Code wrote the first version in about 2 minutes, and it got 18 of 18 on its first run. The practice site, the rules and the checker were already there. Tests, measurements and three rounds of review came on top.
 
