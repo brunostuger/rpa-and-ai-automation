@@ -9,5 +9,8 @@
 node_modules/
 .wrangler/
 
+# Made by the robots on each run: their answers, and a picture when something goes wrong
+puppeteer/results/
+
 # Mac
 .DS_Store

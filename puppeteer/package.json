@@ -1,0 +1,15 @@
+{
+  "name": "puppeteer-robot",
+  "description": "A software robot that looks up a day of ad calls on the practice dispatch site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "puppeteer": "26.2.0"
+  },
+  "allowScripts": {
+    "puppeteer@26.2.0": true
+  }
+}

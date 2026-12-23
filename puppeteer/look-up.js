@@ -1,0 +1,135 @@
+// The part that works like a person: it opens Chrome, signs in and looks up one caller after
+// another. It only reads. It never changes anything in the dispatch app.
+import { TimeoutError } from "puppeteer";
+import { openChrome } from "./chrome.js";
+import { CANCELED, completed, leaveToPerson, shortPhone } from "./rules.js";
+
+// The practice sign-in, which the site shows to everyone. A real robot's password goes in a
+// password vault, never in the code.
+const SIGN_IN = { name: "dispatch", password: "yellow-truck" };
+
+// Looks up every call and gives back one answer for each. If anything goes wrong it takes a
+// picture of the page, closes Chrome and passes the error on.
+export async function lookUpCalls({ calls, site, names, seconds, show, profile, picture, onAnswer }) {
+  const browser = await openChrome({ profile, show });
+  let page;
+  try {
+    page = await browser.newPage();
+    page.setDefaultTimeout(seconds * 1000);
+    const screen = new Screen(page, names, seconds);
+    await signIn(page, screen, site);
+    const answers = [];
+    for (const call of calls) {
+      const answer = await lookUp(screen, call).catch((error) => {
+        throw new Error(`Caller ${shortPhone(call.phone)}: ${error.message}`, { cause: error });
+      });
+      answers.push({ phone: call.phone, ...answer });
+      onAnswer(answers.at(-1));
+    }
+    return answers;
+  } catch (error) {
+    // The picture is a bonus. If Chrome itself is gone there is none, and the error matters more.
+    const taken = await page?.screenshot({ path: picture }).catch(() => null);
+    if (taken) error.message += ` There's a picture of the page in ${picture}`;
+    throw error;
+  } finally {
+    await browser.close();
+  }
+}
+
+async function signIn(page, screen, site) {
+  await page.goto(site);
+  await screen.fill("name box", SIGN_IN.name);
+  await screen.fill("password box", SIGN_IN.password);
+  await screen.click("sign-in button");
+}
+
+// One caller, step by step like a person, with the rules from checks/README.md.
+async function lookUp(screen, call) {
+  await screen.fill("search box", call.phone);
+  await screen.click("search button");
+  // The line has to name this caller, so an old answer never counts as the new one.
+  const line = await screen.read("line above the list", ` for ${call.phone}`);
+  const jobs = await screen.readList("list of jobs");
+  const count = line.startsWith("No jobs") ? 0 : parseInt(line);
+  if (jobs.length !== count) throw new Error(`The page says ${count} jobs, but the list has ${jobs.length}.`);
+
+  const thatDay = jobs.filter((job) => job.date === call.date);
+  if (thatDay.length === 0) return leaveToPerson("no job found");
+  if (thatDay.length > 1) return leaveToPerson("two jobs that day");
+
+  await screen.openFromList("list of jobs", thatDay[0].row);
+  const status = await screen.read("job status");
+  const phone = await screen.read("job phone");
+  const date = await screen.read("job date");
+  if (phone !== call.phone || date !== call.date) throw new Error("The wrong job opened.");
+
+  const answer = await answerFor(screen, status);
+  await screen.click("back link");
+  return answer;
+}
+
+async function answerFor(screen, status) {
+  if (status === "Canceled") return CANCELED;
+  if (status !== "Completed") return leaveToPerson("unknown status");
+  await screen.click("payment button");
+  const amount = await screen.read("payment amount");
+  const method = await screen.read("payment method");
+  await screen.click("close button");
+  return completed({ amount, method });
+}
+
+// The robot's eyes and hands. Each step waits until its part is there and ready, so the robot
+// works at the page's speed. If that takes too long, the error says which part was missing.
+class Screen {
+  constructor(page, names, seconds) {
+    this.page = page;
+    this.names = names;
+    this.seconds = seconds;
+  }
+
+  // inside is for something within the part, like one row of the list.
+  async use(part, step, inside = "") {
+    const name = this.names[part] + inside;
+    try {
+      return await step(this.page.locator(name).setVisibility("visible"));
+    } catch (error) {
+      if (!(error instanceof TimeoutError)) throw error;
+      throw new Error(
+        `Waited ${this.seconds} seconds for the ${part} (${name}) on ${this.page.url()}. ` +
+        "Is the page down, very slow, or did it change?", { cause: error });
+    }
+  }
+
+  fill(part, words) {
+    return this.use(part, (found) => found.fill(words));
+  }
+
+  click(part) {
+    return this.use(part, (found) => found.click());
+  }
+
+  // Reads a part's words once they're there. With an ending, it waits for words that end like that.
+  read(part, ending = "") {
+    return this.use(part, (found) => found
+      .filter((element, end) => element.textContent !== "" && element.textContent.endsWith(end), ending)
+      .map((element) => element.textContent)
+      .wait());
+  }
+
+  // Reads the date of each job on the list, and remembers which row it's in. An empty list is
+  // hidden on this page, so this is the one part that doesn't have to be visible.
+  readList(part) {
+    return this.use(part, (found) => found
+      .setVisibility(null)
+      .map((table) => [...table.tBodies[0].rows].map((row, place) => ({
+        row: place + 1,
+        date: row.querySelector(".col-date").textContent,
+      })))
+      .wait());
+  }
+
+  openFromList(part, row) {
+    return this.use(part, (link) => link.click(), ` tbody tr:nth-child(${row}) a`);
+  }
+}
