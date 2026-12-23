@@ -1,8 +1,11 @@
-// Tests for the practice site: its rules, its made-up data and its pages. The most important one
-// works out the 18 answers again from what the site shows and compares them with the answer sheet.
+// Tests for the practice site: its rules, its made-up data, its pages and its settings. The most
+// important one works out the 18 answers again from the site's jobs and compares them with the
+// answer sheet.
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { readCsv } from "../checks/grade.js";
 import { JOBS } from "../practice-site/jobs-data.js";
 import {
@@ -19,8 +22,9 @@ const calls = read("checks/calls.csv").trim().split("\n").slice(1).map((line) =>
   return { phone, date, time };
 });
 const answers = readCsv(read("checks/answers.csv"));
+const idsOn = (page) => [...page.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]);
 
-// The job a person does by hand, using only the words the site shows.
+// The job a person does by hand, with the site's jobs and the words of its payment window.
 function lookUp({ phone, date }) {
   const person = (reason) => ({ phone, result: "person", amount: "", reason });
   const jobs = findByPhone(JOBS, phone).filter((job) => job.date === date);
@@ -36,12 +40,12 @@ function lookUp({ phone, date }) {
   return { phone, result: "completed", amount: String(kept), reason: "" };
 }
 
-test("the answer sheet matches what the site shows", () => {
+test("the answer sheet matches the site's jobs", () => {
   const firstCalls = calls.filter((call, place) => calls.findIndex((c) => c.phone === call.phone) === place);
   assert.deepEqual(firstCalls.map(lookUp), answers);
 });
 
-test("the list of calls has what the plan asks for", () => {
+test("20 calls, 18 callers, 14 clear and 4 unclear, and $2,960 after card fees", () => {
   assert.equal(calls.length, 20);
   assert.equal(new Set(calls.map((call) => call.phone)).size, 18);
   const count = (result) => answers.filter((answer) => answer.result === result).length;
@@ -152,7 +156,9 @@ test("a slow answer takes 2 to 6 seconds, the same every time", () => {
 });
 
 test("the new look renames parts that exist, and never reuses a name", () => {
-  const allIds = Object.values(PAGES).flatMap((page) => [...page.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  const allIds = Object.values(PAGES).flatMap(idsOn);
+  const newIds = Object.values(NEW_NAMES).map(({ id }) => id);
+  assert.equal(new Set(newIds).size, newIds.length);
   for (const [oldId, { id }] of Object.entries(NEW_NAMES)) {
     assert.ok(allIds.includes(oldId), `no page has ${oldId}`);
     assert.ok(!allIds.includes(id), `${id} is already taken`);
@@ -161,7 +167,8 @@ test("the new look renames parts that exist, and never reuses a name", () => {
 });
 
 test("the security rules only let the pages contact the visitor counter", () => {
-  const rules = read("practice-site/_headers").match(/^ {2}Content-Security-Policy: (.+)$/m)[1].split("; ");
+  const rules = read("practice-site/_headers").match(/^\/board\/\*\n {2}Content-Security-Policy: (.+)$/m)[1].split("; ");
+  assert.ok(rules.includes("script-src 'self' https://static.cloudflareinsights.com"));
   assert.ok(rules.includes("default-src 'none'"));
   assert.ok(rules.includes("connect-src https://brunostuger.com/cdn-cgi/rum https://cloudflareinsights.com"));
   assert.ok(rules.includes("form-action 'none'"));
@@ -174,16 +181,39 @@ test("the security rules only let the pages contact the visitor counter", () => 
 test("nothing the new look renames is on the page before the script runs", () => {
   for (const [name, page] of Object.entries(PAGES)) {
     const beforeScript = page.replace(/<template id="app">[\s\S]+<\/template>/, "");
+    assert.equal(page.match(/<\/?template/g).length, 2, `${name}: one template holds the whole app`);
     assert.notEqual(beforeScript, page, name);
     for (const oldId of Object.keys(NEW_NAMES)) assert.ok(!beforeScript.includes(`"${oldId}"`), `${name}: ${oldId}`);
   }
 });
 
-test("every part the script looks for is on a page", () => {
-  const ids = new Set(Object.values(PAGES).flatMap((page) => [...page.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])));
-  const wanted = [...read("practice-site/app.js").matchAll(/byId\("([^"]+)"\)/g)].map((m) => m[1]);
-  assert.ok(wanted.length > 20);
-  for (const id of wanted) assert.ok(ids.has(id), id);
+test("every part the script looks for is on the page that needs it", () => {
+  const script = read("practice-site/app.js");
+  const codeOf = (name) => script.match(new RegExp(`^function ${name}\\([^]+?^}`, "m"))[0];
+  const wantedBy = (name) => [...codeOf(name).matchAll(/byId\("([^"]+)"\)/g)].map((match) => match[1]);
+  const jobFacts = ["date", "time", "customer", "phone", "vehicle", "from", "to"].map((fact) => `job-${fact}`);
+  const everyPage = ["app", "slow-switch", "look-switch"];
+  const wanted = {
+    "index.html": [...everyPage, ...wantedBy("startSignIn")],
+    "jobs.html": [...everyPage, "sign-out-button", ...wantedBy("startJobs")],
+    "job.html": [...everyPage, "sign-out-button", ...jobFacts, ...wantedBy("startJob")],
+  };
+  for (const [name, ids] of Object.entries(wanted)) {
+    assert.ok(ids.length > 6, name);
+    for (const id of ids) assert.equal(idsOn(PAGES[name]).filter((found) => found === id).length, 1, `${name}: ${id}`);
+  }
+});
+
+test("the script is valid code, and never turns text into page code", () => {
+  const path = fileURLToPath(new URL("../practice-site/app.js", import.meta.url));
+  const checked = spawnSync(process.execPath, ["--check", path], { encoding: "utf8" });
+  assert.equal(checked.status, 0, checked.stderr);
+  assert.doesNotMatch(read("practice-site/app.js"), /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/);
+});
+
+test("Cloudflare serves the site in the folder /board, and the READMEs stay offline", () => {
+  assert.match(read("wrangler.jsonc"), /"directory": "\.\/practice-site",\n\s+"base_path": "\/board"/);
+  assert.match(read("practice-site/.assetsignore"), /^README\.md$/m);
 });
 
 test("every page says it's a practice site, has the two switches and stays out of search results", () => {
