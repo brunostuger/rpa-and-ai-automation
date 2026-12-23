@@ -8,7 +8,7 @@ A towing company pays for ads and wants to know what each ad call brought in. So
 
 That's a good job for a software robot (RPA): a program that clicks through screens like a person. I built one with Puppeteer for real towing companies. This repo does the same kind of job in the open, with a made-up company, so anyone can look at it and try it.
 
-**Here today:** the place where the robots practice, the checker that grades them, and the first robot, written in code with Puppeteer. Next I'm building the same robot in UiPath, to compare the two on the same calls.
+**Here today:** the place where the robots practice, the checker that grades them, the first robot, written in code with Puppeteer, and the first version of the same robot in UiPath. The UiPath one looks up one caller so far. Next it gets the whole list, so I can compare the two on the same calls.
 
 I built this with the help of Claude Code, Anthropic's coding tool. I decided what it does and which cases it has to handle, Claude Code helped write the code, and I can explain every part of it.
 
@@ -53,12 +53,13 @@ How it works and how I measured it: [`puppeteer/`](puppeteer).
 | [`practice-site/`](practice-site) | The practice dispatch app: plain HTML, CSS and JavaScript |
 | [`checks/`](checks) | The list of calls, the answer sheet and the checker |
 | [`puppeteer/`](puppeteer) | The robot written in code, with its own tests and measurements |
+| [`uipath/`](uipath) | The same robot built in UiPath Studio. First version: it looks up one caller |
 | [`tests/`](tests) | Tests for the site and the checker |
 | [`.github/workflows/`](.github/workflows) | Runs the tests on GitHub every time the code changes |
 | `wrangler.jsonc` | Settings for Cloudflare, which hosts the practice site |
 | `package.json` | Tells Node.js how to read the code and how to run the tests of the site and the checker. They need no packages; the robot has its own list in `puppeteer/` |
 | `.gitattributes` | Keeps the files the same on Windows, Mac and Linux |
-| `.gitignore` | Files git never saves, like secret files and Mac folder settings |
+| `.gitignore` | Files git never saves, like secret files, Mac folder settings and the pictures UiPath takes of the screen |
 
 ## Run it on your computer
 
