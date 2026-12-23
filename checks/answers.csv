@@ -1,0 +1,19 @@
+phone,result,amount,reason
+(213) 555-0112,completed,165,
+(323) 555-0147,completed,210,
+(818) 555-0121,completed,185,
+(310) 555-0168,completed,275,
+(213) 555-0155,person,,two jobs that day
+(310) 555-0125,canceled,0,
+(626) 555-0133,completed,240,
+(747) 555-0177,person,,no job found
+(747) 555-0159,completed,145,
+(818) 555-0144,person,,unknown status
+(562) 555-0174,completed,195,
+(424) 555-0186,completed,260,
+(626) 555-0162,canceled,0,
+(424) 555-0107,person,,paid but no amount
+(213) 555-0191,completed,640,
+(818) 555-0103,completed,225,
+(562) 555-0139,canceled,0,
+(323) 555-0118,completed,420,
