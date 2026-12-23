@@ -22,5 +22,27 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
-      - name: Tests (Node)
-        run: node --test
+      - name: Tests of the site and the checker
+        run: npm test
+
+  # The Puppeteer robot works through a copy of the practice site in a real browser.
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: puppeteer
+    env:
+      # The Chrome that GitHub's computer already has, so Puppeteer doesn't download its own.
+      PUPPETEER_EXECUTABLE_PATH: /opt/google/chrome/chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+      - name: Install Puppeteer
+        run: npm ci
+      - name: Tests of the robot
+        run: npm test

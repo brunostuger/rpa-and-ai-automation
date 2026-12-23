@@ -8,7 +8,7 @@ A towing company pays for ads and wants to know what each ad call brought in. So
 
 That's a good job for a software robot (RPA): a program that clicks through screens like a person. I built one with Puppeteer for real towing companies. This repo does the same kind of job in the open, with a made-up company, so anyone can look at it and try it.
 
-**Here today:** the place where the robots practice, and the checker that grades them. Next I'm building the same robot twice, once in code (Puppeteer) and once in UiPath, to compare them on the same calls.
+**Here today:** the place where the robots practice, the checker that grades them, and the first robot, written in code with Puppeteer. Next I'm building the same robot in UiPath, to compare the two on the same calls.
 
 I built this with the help of Claude Code, Anthropic's coding tool. I decided what it does and which cases it has to handle, Claude Code helped write the code, and I can explain every part of it.
 
@@ -31,16 +31,32 @@ $ node checks/check.js results.csv
   (818) 555-0144: should be person (unknown status). The file says completed, amount 75.
 ```
 
+## The Puppeteer robot
+
+It signs in, searches each caller, opens the job from that day, reads the status and the payment, and leaves the unclear ones to a person. When something on the page isn't what it expects, it stops, says why and saves nothing, because a wrong number that looks right is worse than no number.
+
+| Kind of day | Right answers | Time |
+| --- | --- | --- |
+| Normal | 18 of 18 | 10 seconds |
+| Slow page | 18 of 18 | 3 minutes 22 seconds |
+| New look, the morning after a software update | It stopped and saved nothing | 17 seconds until it stopped |
+| New look, after a 54-second repair by Claude Code | 18 of 18 | 10 seconds |
+
+Each time is the middle one of 5 runs.
+
+How it works and how I measured it: [`puppeteer/`](puppeteer).
+
 ## What's in this repo
 
 | File or folder | What it is |
 | --- | --- |
 | [`practice-site/`](practice-site) | The practice dispatch app: plain HTML, CSS and JavaScript |
 | [`checks/`](checks) | The list of calls, the answer sheet and the checker |
+| [`puppeteer/`](puppeteer) | The robot written in code, with its own tests and measurements |
 | [`tests/`](tests) | Tests for the site and the checker |
 | [`.github/workflows/`](.github/workflows) | Runs the tests on GitHub every time the code changes |
 | `wrangler.jsonc` | Settings for Cloudflare, which hosts the practice site |
-| `package.json` | Tells Node.js how to read the code and how to run the tests. There are no packages to install |
+| `package.json` | Tells Node.js how to read the code and how to run the tests of the site and the checker. They need no packages; the robot has its own list in `puppeteer/` |
 | `.gitattributes` | Keeps the files the same on Windows, Mac and Linux |
 | `.gitignore` | Files git never saves, like secret files and Mac folder settings |
 
@@ -49,8 +65,10 @@ $ node checks/check.js results.csv
 You need [Node.js](https://nodejs.org) (I use version 26).
 
 ```bash
-node --test
+npm test
 ```
+
+That tests the site and the checker. The robot has its own commands, in [`puppeteer/README.md`](puppeteer/README.md).
 
 To open the practice site from your own computer, start a small web server. The first time, npx asks to download it:
 
