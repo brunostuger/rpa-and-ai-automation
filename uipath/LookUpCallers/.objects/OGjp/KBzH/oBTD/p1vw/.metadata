@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Open payment",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "p1vwJ15RLE6YzJX9YPolvQ",
+  "Reference": "E0_o6Jxk8UqcIgawUaI_wQ/p1vwJ15RLE6YzJX9YPolvQ",
+  "ParentRef": "E0_o6Jxk8UqcIgawUaI_wQ/oBTDoQ-dyEeSiAK12CStYQ",
+  "Created": "2026-12-23T20:22:34.244826Z",
+  "Updated": "2026-12-23T20:22:34.244826Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

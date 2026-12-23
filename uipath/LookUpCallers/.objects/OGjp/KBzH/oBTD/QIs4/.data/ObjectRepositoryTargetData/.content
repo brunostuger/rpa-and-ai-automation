@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="P8nMx9Dn_UKdWZ4oioicrA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="brunostuger.com/board" DesignTimeRectangle="69, 577, 294, 44" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' id='sign-in-button' /&gt;" Guid="18209375-bfee-414c-8938-905e420b2b4c" ScopeSelectorArgument="&lt;html title='Sign in, BSV Towing Dispatch' app='chrome.exe' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="97c5ed27e4a2d4e4e33f6223fce04b91.jpg" xmlns="">0xrzpHyBig06KvxWher7zeg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Completed(1)",
+  "Type": "Element",
+  "Id": "138lFpMH_ECVSdWF8vTYyw",
+  "Reference": "E0_o6Jxk8UqcIgawUaI_wQ/138lFpMH_ECVSdWF8vTYyw",
+  "ParentRef": "E0_o6Jxk8UqcIgawUaI_wQ/oBTDoQ-dyEeSiAK12CStYQ",
+  "Created": "2026-12-23T20:19:01.828823Z",
+  "Updated": "2026-12-23T20:19:01.828823Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

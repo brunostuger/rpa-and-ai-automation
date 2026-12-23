@@ -1,0 +1,6 @@
+{
+  "Name": "LookUpCallers",
+  "ProjectType": "Process",
+  "Description": "Signs in to a practice dispatch site, looks up one caller and reads the payment",
+  "MainFile": "Main.xaml"
+}

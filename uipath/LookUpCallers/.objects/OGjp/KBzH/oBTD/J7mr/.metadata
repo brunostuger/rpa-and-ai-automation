@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Open",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "J7mroXCK5kWdcgw7tAgWWw",
+  "Reference": "E0_o6Jxk8UqcIgawUaI_wQ/J7mroXCK5kWdcgw7tAgWWw",
+  "ParentRef": "E0_o6Jxk8UqcIgawUaI_wQ/oBTDoQ-dyEeSiAK12CStYQ",
+  "Created": "2026-12-23T20:15:18.104354Z",
+  "Updated": "2026-12-23T20:15:18.104354Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

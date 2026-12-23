@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Card",
+  "Type": "Element",
+  "Id": "lVvzMWwIu0eJLsDNPdX17Q",
+  "Reference": "E0_o6Jxk8UqcIgawUaI_wQ/lVvzMWwIu0eJLsDNPdX17Q",
+  "ParentRef": "E0_o6Jxk8UqcIgawUaI_wQ/oBTDoQ-dyEeSiAK12CStYQ",
+  "Created": "2026-12-23T20:24:33.75747Z",
+  "Updated": "2026-12-23T20:24:33.75747Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

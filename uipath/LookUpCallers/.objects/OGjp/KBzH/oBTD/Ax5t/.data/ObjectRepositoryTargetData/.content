@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="DInCV3Hpc0u6PfSg-WItOg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="brunostuger.com/board/job" DesignTimeRectangle="702, 415, 62, 24" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DD' id='payment-amount' /&gt;" Guid="46e8fb70-1189-48d9-83d9-30c3ff353a3e" ScopeSelectorArgument="&lt;html title='Job 1017, BSV Towing Dispatch' app='chrome.exe' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="7fa8b352a6106c33282c7848d7d7400c.jpg" xmlns="">0zcRtDEOgBEqGPAJPHxjqqA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">GetText</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

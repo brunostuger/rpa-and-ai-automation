@@ -1,0 +1,13 @@
+﻿{
+  "Name": "$169.95",
+  "Type": "Element",
+  "Id": "Ax5t8L1QVkCjFSArRIq3Pw",
+  "Reference": "E0_o6Jxk8UqcIgawUaI_wQ/Ax5t8L1QVkCjFSArRIq3Pw",
+  "ParentRef": "E0_o6Jxk8UqcIgawUaI_wQ/oBTDoQ-dyEeSiAK12CStYQ",
+  "Created": "2026-12-23T20:23:24.761204Z",
+  "Updated": "2026-12-23T20:23:24.761204Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

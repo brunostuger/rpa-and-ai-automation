@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome: Sign in, BSV Towing Dispatch",
+  "Type": "Screen",
+  "Id": "oBTDoQ-dyEeSiAK12CStYQ",
+  "Reference": "E0_o6Jxk8UqcIgawUaI_wQ/oBTDoQ-dyEeSiAK12CStYQ",
+  "ParentRef": "E0_o6Jxk8UqcIgawUaI_wQ/KBzH3B7qokKB6QtYun2zFQ",
+  "Created": "2026-12-23T20:04:25.274303Z",
+  "Updated": "2026-12-23T20:04:25.274303Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
