@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- One job, like job?job=1017, and its payment window. app.js fills in the facts. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job, BSV Towing Dispatch</title>
+    <meta name="description" content="A practice dispatch app for software robots, by Bruno Stuger. The company, the customers and the prices are made up.">
+    <!-- A made-up company shouldn't show up in search results. -->
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#f6c616">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body data-page="job">
+    <!-- The strip at the top is the same on every page. The two switches change how the app
+         behaves, so we can see what a robot does on a bad day. -->
+    <aside class="strip" aria-label="Practice settings">
+      <p>Practice site. Made-up company, made-up data.</p>
+      <div class="switches">
+        <label><input type="checkbox" role="switch" id="slow-switch" autocomplete="off"> Slow page</label>
+        <label><input type="checkbox" role="switch" id="look-switch" autocomplete="off"> New look</label>
+      </div>
+    </aside>
+
+    <header class="bar">
+      <p class="brand"><b>BSV Towing</b> Dispatch</p>
+      <button type="button" class="quiet" id="sign-out-button">Sign out</button>
+    </header>
+
+    <main>
+      <noscript><p class="message">This page needs JavaScript. Please turn it on and reload.</p></noscript>
+      <p><a id="back-link" href="jobs">Back to jobs</a></p>
+      <p class="count" id="job-message" role="status"></p>
+
+      <article class="ticket" id="ticket" aria-labelledby="job-title" hidden>
+        <div class="ticket-head">
+          <h1 id="job-title"></h1>
+          <dl class="stamp"><dt>Status</dt><dd id="job-status"></dd></dl>
+        </div>
+        <dl class="facts">
+          <div><dt>Date</dt><dd id="job-date"></dd></div>
+          <div><dt>Time</dt><dd id="job-time"></dd></div>
+          <div><dt>Customer</dt><dd id="job-customer"></dd></div>
+          <div><dt>Phone</dt><dd id="job-phone"></dd></div>
+          <div class="wide"><dt>Vehicle</dt><dd id="job-vehicle"></dd></div>
+          <div><dt>From</dt><dd id="job-from"></dd></div>
+          <div><dt>To</dt><dd id="job-to"></dd></div>
+        </dl>
+        <div class="ticket-foot">
+          <p id="no-payment" hidden>There's no payment on this job.</p>
+          <button type="button" class="main-button" id="payment-button" hidden>Open payment</button>
+        </div>
+      </article>
+
+      <dialog id="payment-window" aria-labelledby="payment-title">
+        <h2 id="payment-title">Payment</h2>
+        <p id="payment-message" role="status"></p>
+        <dl id="payment-facts" hidden>
+          <div><dt>Amount</dt><dd id="payment-amount"></dd></div>
+          <div><dt>Paid by</dt><dd id="payment-paid-by"></dd></div>
+          <div><dt>Balance due</dt><dd id="payment-balance"></dd></div>
+        </dl>
+        <p class="small">Card payments include a 3% card fee.</p>
+        <button type="button" id="close-button">Close</button>
+      </dialog>
+    </main>
+
+    <footer class="foot">
+      <p>A practice site by <a href="https://brunostuger.com">Bruno Stuger</a>, where software robots learn office work. <a href="https://github.com/brunostuger/rpa-and-ai-automation">See the code</a></p>
+    </footer>
+  </body>
+</html>

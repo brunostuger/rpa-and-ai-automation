@@ -1,0 +1,21 @@
+// Settings for Cloudflare, which hosts the practice site at brunostuger.com/board.
+// There's no server code: Cloudflare hands out the files in practice-site/ as they are.
+{
+  "name": "brunostuger-board",
+  "compatibility_date": "2026-12-03",
+
+  // practice-site/index.html is the page at /board/, and jobs.html is /board/jobs.
+  // An address that isn't there gets 404.html. The files listed in .assetsignore stay offline.
+  "assets": {
+    "directory": "./practice-site",
+    "base_path": "/board",
+    "not_found_handling": "404-page"
+  },
+
+  // This takes every address that starts with /board. The portfolio site keeps the rest.
+  "routes": [{ "pattern": "brunostuger.com/board*", "zone_name": "brunostuger.com" }],
+
+  // Only the real address serves it, not a second workers.dev one.
+  "workers_dev": false,
+  "preview_urls": false
+}

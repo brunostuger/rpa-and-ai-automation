@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- The list of jobs, with a search by phone number. app.js fills in the table. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jobs, BSV Towing Dispatch</title>
+    <meta name="description" content="A practice dispatch app for software robots, by Bruno Stuger. The company, the customers and the prices are made up.">
+    <!-- A made-up company shouldn't show up in search results. -->
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#f6c616">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body data-page="jobs">
+    <!-- The strip at the top is the same on every page. The two switches change how the app
+         behaves, so we can see what a robot does on a bad day. -->
+    <aside class="strip" aria-label="Practice settings">
+      <p>Practice site. Made-up company, made-up data.</p>
+      <div class="switches">
+        <label><input type="checkbox" role="switch" id="slow-switch" autocomplete="off"> Slow page</label>
+        <label><input type="checkbox" role="switch" id="look-switch" autocomplete="off"> New look</label>
+      </div>
+    </aside>
+
+    <header class="bar">
+      <p class="brand"><b>BSV Towing</b> Dispatch</p>
+      <button type="button" class="quiet" id="sign-out-button">Sign out</button>
+    </header>
+
+    <main>
+      <noscript><p class="message">This page needs JavaScript. Please turn it on and reload.</p></noscript>
+      <div class="page-head">
+        <h1>Jobs</h1>
+        <form id="search-form" class="search" role="search" novalidate>
+          <label for="phone-box">Phone number</label>
+          <div class="search-row">
+            <input id="phone-box" type="tel" autocomplete="off" placeholder="(213) 555-0112">
+            <button type="submit" class="main-button" id="search-button">Search</button>
+            <button type="button" id="all-jobs-button">Show all jobs</button>
+          </div>
+        </form>
+      </div>
+
+      <p class="count" id="count-line" role="status"></p>
+      <table id="jobs-table" aria-label="Jobs">
+        <thead><tr></tr></thead>
+        <tbody></tbody>
+      </table>
+    </main>
+
+    <footer class="foot">
+      <p>A practice site by <a href="https://brunostuger.com">Bruno Stuger</a>, where software robots learn office work. <a href="https://github.com/brunostuger/rpa-and-ai-automation">See the code</a></p>
+    </footer>
+  </body>
+</html>

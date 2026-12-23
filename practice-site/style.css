@@ -1,0 +1,195 @@
+/* The look of the practice site: a tow yard's office. Road-sign blue, asphalt gray, the yellow
+   of a tow truck's lights, and each job on a paper tow ticket. "New look" is at the end. */
+
+@font-face { font-family: "Plex Sans"; src: url("fonts/ibm-plex-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("fonts/ibm-plex-sans-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --asphalt: #26323c;
+  --road: #e6ebef;
+  --paper: #ffffff;
+  --ink: #161d23;
+  --quiet: #54616c;
+  --line: #c6d0d8;
+  --field: #7c8994;
+  --yellow: #f6c616;
+  --blue: #0b4f8a;
+  --blue-dark: #083c6a;
+  --done: #17693c;
+  --stopped: #a02c20;
+  --odd: #7d5200;
+  --round: 4px;
+  --side: max(1.25rem, calc((100% - 70rem) / 2)); /* keeps the bars in line with the page */
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh;
+  display: flex; flex-direction: column;
+  background: var(--road); color: var(--ink);
+  font: 400 1rem/1.5 "Plex Sans", system-ui, sans-serif;
+}
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: 1.75rem; line-height: 1.2; font-weight: 500; }
+h2 { font-size: 1.125rem; line-height: 1.3; font-weight: 500; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* The yellow strip: what this place is, and the two practice switches */
+.strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem;
+  padding: .5rem var(--side);
+  background: var(--yellow); color: #1a1500;
+  font-weight: 500;
+}
+.switches { display: flex; gap: 1.5rem; }
+.switches label { display: flex; align-items: center; gap: .5rem; min-height: 1.75rem; cursor: pointer; }
+.switches input {
+  appearance: none; flex: none; position: relative;
+  width: 2.25rem; height: 1.25rem; margin: 0;
+  border: 2px solid #1a1500; border-radius: 1rem;
+  cursor: pointer;
+}
+.switches input::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: .75rem; height: .75rem; border-radius: 50%;
+  background: #1a1500; transition: left .15s;
+}
+.switches input:checked { background: #1a1500; }
+.switches input:checked::after { left: calc(100% - .75rem - 2px); background: var(--yellow); }
+.strip :focus-visible { outline-color: #1a1500; }
+
+/* The app's own top bar */
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 3.5rem; padding: .5rem var(--side);
+  background: var(--asphalt); color: #fff;
+}
+.brand { font-size: 1.125rem; }
+.brand b { font-weight: 500; margin-right: .35rem; }
+.bar .quiet { background: none; border-color: #8b99a5; color: #fff; }
+.bar .quiet:hover { background: rgb(255 255 255 / .12); }
+.bar :focus-visible { outline-color: var(--yellow); }
+
+main { flex: 1; padding: 2rem var(--side) 3rem; }
+
+/* Fields and buttons */
+label { font-weight: 500; }
+input[type="text"], input[type="password"], input[type="tel"] {
+  width: 100%; height: 2.75rem; padding: 0 .75rem;
+  border: 1px solid var(--field); border-radius: var(--round);
+  background: var(--paper); color: inherit; font: inherit;
+}
+input::placeholder { color: #66737e; }
+button {
+  min-height: 2.75rem; padding: 0 1rem;
+  border: 1px solid var(--field); border-radius: var(--round);
+  background: var(--paper); color: var(--ink);
+  font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+button:hover { background: #f1f4f6; }
+button:disabled { opacity: .6; cursor: default; }
+.main-button { background: var(--blue); border-color: var(--blue); color: #fff; }
+.main-button:hover { background: var(--blue-dark); }
+.message { color: var(--stopped); font-weight: 500; }
+.message:empty { display: none; }
+
+/* Sign-in page */
+.sign-in { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 26rem); gap: 2rem 4rem; align-items: start; }
+.card { padding: 1.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--round); }
+.card form { display: grid; gap: .4rem; margin-top: 1.25rem; }
+.card input { margin-bottom: .75rem; }
+.card .message { margin-bottom: .75rem; }
+.note { display: grid; gap: .6rem; padding-top: 1.75rem; }
+.note h2 + p { margin-top: -.2rem; }
+.note p + h2 { margin-top: 1.25rem; }
+.note dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1.25rem; }
+.note dt { color: var(--quiet); }
+.note dd { font-weight: 500; }
+.one-line { white-space: nowrap; }
+
+/* Jobs page */
+.search { margin-top: 1rem; }
+.search-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
+.search-row input { width: 15rem; }
+.count { min-height: 1.5rem; margin: 1.5rem 0 .5rem; color: var(--quiet); }
+table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }
+th, thead td { background: #d5dde3; }
+th { text-align: left; font-weight: 500; white-space: nowrap; }
+th, td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+tbody tr:hover { background: #f4f8fb; }
+td.col-date, td.col-time, td.col-phone, td.col-number { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.col-open { text-align: right; }
+.col-open a { display: inline-block; padding: .15rem .35rem; font-weight: 500; }
+
+/* Job page: a paper tow ticket, torn off its pad along the top */
+.ticket {
+  position: relative; max-width: 44rem; padding: 2.5rem 2rem 1.75rem;
+  background: var(--paper);
+  -webkit-mask: radial-gradient(circle at 50% 0, transparent 5px, #000 5.5px) -.5rem 0 / 1rem 100%;
+  mask: radial-gradient(circle at 50% 0, transparent 5px, #000 5.5px) -.5rem 0 / 1rem 100%;
+}
+.ticket-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.ticket-head h1 { font-size: 2.5rem; font-variant-numeric: tabular-nums; }
+.stamp dt { font-size: .875rem; color: var(--quiet); }
+.stamp dd {
+  padding: .15rem .75rem; border: 3px solid currentColor; border-radius: var(--round);
+  color: var(--odd); font-size: 1.25rem; font-weight: 500; transform: rotate(-2deg);
+}
+.stamp dd[data-status="Completed"] { color: var(--done); }
+.stamp dd[data-status="Canceled"] { color: var(--stopped); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin: 1.75rem 0; padding: 1.5rem 0; border-block: 2px dashed var(--line); }
+.facts .wide { grid-column: 1 / -1; }
+.facts dt { font-size: .875rem; color: var(--quiet); }
+
+/* The payment window */
+dialog { width: min(100% - 2rem, 24rem); padding: 1.75rem; border: 0; border-radius: var(--round); color: inherit; box-shadow: 0 1.5rem 4rem rgb(10 20 30 / .45); }
+dialog::backdrop { background: rgb(22 32 41 / .6); }
+#payment-facts { margin: 1rem 0; }
+#payment-facts div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+#payment-facts dd { font-weight: 500; font-variant-numeric: tabular-nums; }
+.small { font-size: .875rem; color: var(--quiet); margin-bottom: 1.25rem; }
+
+.foot { padding: 1.25rem var(--side); border-top: 1px solid var(--line); color: var(--quiet); font-size: .9375rem; }
+
+/* "New look": the same app the morning after a software update. The search moves to the other
+   side, the payment button moves up next to the job number (app.js), and the colors change. */
+[data-look="new"] {
+  --asphalt: #ffffff;
+  --road: #f4f2f8;
+  --line: #d9d4e4;
+  --blue: #5a2d91;
+  --blue-dark: #452071;
+  --round: 12px;
+}
+[data-look="new"] .bar { color: var(--ink); border-bottom: 1px solid var(--line); }
+[data-look="new"] .bar .quiet { color: var(--ink); }
+[data-look="new"] .bar .quiet:hover { background: var(--road); }
+[data-look="new"] .bar :focus-visible { outline-color: var(--blue); }
+[data-look="new"] button { border-radius: 2rem; }
+[data-look="new"] th, [data-look="new"] thead td { background: #e6e0f0; }
+[data-look="new"] .page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+[data-look="new"] .stamp dd { transform: none; border-width: 1px; }
+[data-look="new"] .ticket-foot:not(:has(p:not([hidden]))) { display: none; }
+
+/* Small screens: the list keeps the columns that matter most */
+@media (max-width: 60rem) {
+  .col-vehicle { display: none; }
+}
+@media (max-width: 44rem) {
+  .col-time, .col-customer { display: none; }
+  .sign-in { grid-template-columns: minmax(0, 1fr); }
+  .note { padding-top: 0; }
+  :root { --side: 1rem; }
+  main { padding-top: 1.25rem; }
+  th, td { padding: .5rem .4rem; font-size: .875rem; }
+  .search-row input { width: 100%; }
+  .ticket { padding: 2rem 1.25rem 1.5rem; }
+  .ticket-head h1 { font-size: 2rem; }
+}
+@media (max-width: 27rem) {
+  .col-number { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .switches input::after { transition: none; } }

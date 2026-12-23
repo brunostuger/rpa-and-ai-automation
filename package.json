@@ -1,0 +1,9 @@
+{
+  "name": "rpa-and-ai-automation",
+  "description": "The practice dispatch site and the checker that grades the robots",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
